@@ -17,162 +17,211 @@
         <!-- =========================================================
              CAPÇALERA I NAVEGACIÓ
              ========================================================= -->
-        <header>
-            <h1>Fragments d'una societat desapareguda</h1>
-            <nav class="navegacio-principal" aria-label="Navegació de l'exposició">
-                <ul class="menu-vistes">
+        <header class="arxiu-capcalera">
+            <div class="arxiu-marca-fila">
+                <div class="arxiu-marca">
+                    <img src="img/logotip-iac.svg" width="56" height="48" alt="">
+                    <span><strong>IAC</strong><small>Institut d’Arqueologia<br>Contemporània</small></span>
+                </div>
+                <div class="arxiu-titol">
+                    <span class="arxiu-rubrica">Exposició / Arxiu digital</span>
+                    <h1 class="arxiu-nom">Fragments d'una societat desapareguda</h1>
+                </div>
+                <div class="arxiu-trama" aria-hidden="true"></div>
+            </div>
+            <nav class="arxiu-nav" aria-label="Navegació de l'exposició">
+                <ul class="arxiu-pestanyes">
                     <li><a href="index.html" aria-current="page">Vista lliure</a></li>
                     <li><a href="vista-guiada.html">Vista guiada</a></li>
                 </ul>
-                <button type="button" class="boto-sobre" id="obrir-presentacio"><span class="icona-info" aria-hidden="true">i</span> Sobre l'exposició</button>
+                <div class="arxiu-linia" aria-hidden="true"></div>
+                <a class="arxiu-sobre" id="obrir-presentacio" href="#benvinguda"><span class="arxiu-info" aria-hidden="true">i</span> Sobre l'exposició</a>
             </nav>
         </header>
 
         <!-- =========================================================
              VISTA LLIURE: mosaic rectangular compacte de 25 imatges
              ========================================================= -->
-        <main class="vista-lliure">
-            <div class="collage-visor" tabindex="0" role="group" aria-label="Collage de l'exposició" aria-describedby="instruccions-collage">
-                <div class="collage-llenc">
-                    <!-- 25 fotografies: 7 grans (3x3) i 18 petites (2x2). -->
-                    <!-- La mida de la imatge NO determina si obre una fitxa. -->
-                    <div class="collage-objecte mosaic-petit-01">
-                        <img src="img/peces/Corroded Amber Beacon Relic.webp" alt="Dispositiu cilíndric amb base fosca i cúpula translúcida de color ambre, parcialment fracturada." draggable="false">
+        <main class="recorregut-lliure" id="recorregut-lliure">
+            <div class="escenari-entrada">
+                <section class="benvinguda" id="benvinguda" aria-labelledby="titol-benvinguda">
+                    <span class="benvinguda-any" aria-hidden="true">3026</span>
+                    <div class="benvinguda-contingut">
+                        <p class="entrada-etiqueta">EXPOSICIÓ DIGITAL / ARXIU 3026</p>
+                        <h2 class="intro-titol" id="titol-benvinguda" tabindex="-1">Fragments d'una<br>societat desapareguda</h2>
+                        <div class="intro-text">
+                            <p>Aquesta exposició reuneix una selecció d'objectes del segle XXI recuperats en diversos jaciments arqueològics. El seu estudi ens permet aproximar-nos als hàbits, les creences i les formes de vida d'una societat de la qual ens separen mil anys.</p>
+                            <p>Podeu explorar lliurement les peces exposades o seguir una visita guiada que estableix relacions entre les diferents troballes i les seves possibles interpretacions.</p>
+                        </div>
+                        <a class="intro-accio" id="entrar-arxiu" href="#arxiu">Explora l'exposició <span aria-hidden="true">↓</span></a>
+                        <span class="entrada-pista">O desplaça't cap avall</span>
                     </div>
-                    <div class="collage-objecte mosaic-petit-02">
-                        <img src="img/peces/Corroded Smartphone Relic on Display.webp" alt="Objecte rectangular pla amb una pantalla fosca esquerdada i fragments interns exposats." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-03">
-                        <img src="img/peces/Crushed Translucent Bottle Artifact.webp" alt="Ampolla de plàstic translúcid, aixafada, deformada i sense tap." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-gran-01">
-                        <img src="img/peces/Heavily Corroded Urban Bench Exhibit.webp" alt="Banc de llistons de fusta deteriorats amb estructura metàl·lica corroïda." draggable="false">
-                    </div>
-                    <button type="button" class="collage-objecte mosaic-petit-04 mosaic-interactiu" data-peca="INV-005" aria-label="Consulta la fitxa INV-005: Seient individual de fusta i metall amb un deteriorament avançat.">
-                        <img src="img/peces/Corroded Chair in a Museum Display.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <div class="collage-objecte mosaic-petit-05">
-                        <img src="img/peces/Corroded Purple Coffee Capsule Exhibit.webp" alt="Recipient petit de color violeta, deformat i amb fragments de la superfície despresos." draggable="false">
-                    </div>
-                    <button type="button" class="collage-objecte mosaic-petit-06 mosaic-interactiu" data-peca="INV-002" aria-label="Consulta la fitxa INV-002: Recipient metàl·lic cilíndric deformat, amb motius gràfics verds sobre fons negre.">
-                        <img src="img/peces/Corroded Monster Energy Can Relic.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <button type="button" class="collage-objecte mosaic-gran-02 mosaic-interactiu" data-peca="INV-006" aria-label="Consulta la fitxa INV-006: Estructura metàl·lica deteriorada amb dues rodes, una plataforma horitzontal i una barra transversal elevada.">
-                        <img src="img/peces/Corroded Scooter in a Futuristic Museum.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <div class="collage-objecte mosaic-gran-03">
-                        <img src="img/peces/Deteriorated Tree in a Futuristic Gallery.webp" alt="Arbre petit amb branques esclarissades i restes de fullatge verdós i marronós, sobre una base." draggable="false">
-                    </div>
-                    <button type="button" class="collage-objecte mosaic-petit-07 mosaic-interactiu" data-peca="INV-003" aria-label="Consulta la fitxa INV-003: Peça metàl·lica allargada i deteriorada amb dues obertures de dimensions diferents.">
-                        <img src="img/peces/Corroded Pull-Tab in Glass Display.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <div class="collage-objecte mosaic-petit-08">
-                        <img src="img/peces/Decayed Navy Cap on Display.webp" alt="Gorra de color blau fosc amb visera, estrips i zones de teixit degradat." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-09">
-                        <img src="img/peces/Weathered Blue Foil Wrapper.webp" alt="Embolcall quadrat deteriorat amb vores dentades i un motiu circular blavós al centre." draggable="false">
-                    </div>
-                    <button type="button" class="collage-objecte mosaic-gran-04 mosaic-interactiu" data-peca="INV-004" aria-label="Consulta la fitxa INV-004: Placa metàl·lica triangular deteriorada amb una representació antropomòrfica.">
-                        <img src="img/peces/P-18.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <button type="button" class="collage-objecte mosaic-gran-05 mosaic-interactiu" data-peca="INV-001" aria-label="Consulta la fitxa INV-001: Estructura metàl·lica deteriorada amb seient, pedals i pantalla.">
-                        <img src="img/peces/Rusted Exercise Bike Museum Exhibit.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <div class="collage-objecte mosaic-gran-06">
-                        <img src="img/peces/Weathered Red Suitcase Exhibit.webp" alt="Maleta vermellosa deteriorada amb rodes, perforacions i una nansa extensible." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-10">
-                        <img src="img/peces/Weathered Coffee Cup in Futuristic Gallery.webp" alt="Got de color clar amb tapa fosca, esquerdes i fragments de la superfície despresos." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-11">
-                        <img src="img/peces/Decayed Pink Cat-Ear Headphones.webp" alt="Auriculars rosats deteriorats amb una diadema decorada amb orelles de gat." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-12">
-                        <img src="img/peces/Heavily Weathered Wireless Mouse.webp" alt="Objecte ovalat de color gris fosc amb botons, una roda central i la carcassa esquerdada." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-gran-07">
-                        <img src="img/peces/Corroded Selfie Stick Museum Display.webp" alt="Barra metàl·lica allargada i corroïda amb empunyadura, corretja i suport rectangular en un extrem." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-13">
-                        <img src="img/peces/Weathered Transit Cards in a Futuristic Museum.webp" alt="Dues targetes rectangulars deteriorades amb inscripcions, una dins d’una funda translúcida oberta." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-14">
-                        <img src="img/peces/Corroded Rose-Gold Beauty Device.webp" alt="Dispositiu de mà de color rosat metàl·lic, amb un capçal circular i zones de carcassa fracturades." draggable="false">
-                    </div>
-                    <button type="button" class="collage-objecte mosaic-petit-15 mosaic-interactiu" data-peca="INV-007" aria-label="Consulta la fitxa INV-007: Parell de peces de calçat deteriorades amb compartiments independents per als dits dels peus.">
-                        <img src="img/peces/Weathered Five-Toe Shoes on Display.webp" alt="" draggable="false">
-                        <span class="objecte-info" aria-hidden="true">i</span>
-                    </button>
-                    <div class="collage-objecte mosaic-petit-16">
-                        <img src="img/peces/Weathered Catalan Snack Wrapper.webp" alt="Embolcall rectangular ataronjat, deteriorat i amb diverses línies de text impreses." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-17">
-                        <img src="img/peces/Weathered Red “No Molesteu” Door Hanger.webp" alt="Placa allargada vermella amb una obertura circular i la inscripció «NO MOLESTEU»." draggable="false">
-                    </div>
-                    <div class="collage-objecte mosaic-petit-18">
-                        <img src="img/peces/Worn Soccer Ball Artifact.webp" alt="Pilota aixafada amb panells clars i foscos, esquerdes i fragments despresos." draggable="false">
-                    </div>
-                </div>
-            </div>
+                    <div class="entrada-marge" aria-hidden="true">25 TROBALLES <span>/</span> 7 FITXES</div>
+                </section>
 
-            <!-- Franja inferior separada de les imatges -->
-            <div class="instruccions-exploracio">
-                <p id="instruccions-collage">Explora l'exposició: fes zoom per veure més detall, arrossega o utilitza les fletxes de desplaçament i clica en una imatge amb la icona «i» per consultar-ne la fitxa. Amb el visor enfocat, també pots utilitzar les tecles de direcció.</p>
-            </div>
-            <div class="controls-exploracio" role="group" aria-label="Controls del collage">
-                <div class="controls-desplacament" role="group" aria-label="Controls de desplaçament">
-                    <button type="button" data-desplacament="ArrowLeft" aria-label="Desplaça la vista cap a l'esquerra" disabled>←</button>
-                    <button type="button" data-desplacament="ArrowUp" aria-label="Desplaça la vista cap amunt" disabled>↑</button>
-                    <button type="button" data-desplacament="ArrowDown" aria-label="Desplaça la vista cap avall" disabled>↓</button>
-                    <button type="button" data-desplacament="ArrowRight" aria-label="Desplaça la vista cap a la dreta" disabled>→</button>
-                </div>
-                <div class="controls-zoom" role="group" aria-label="Controls de zoom">
-                    <button type="button" id="zoom-menys" aria-label="Redueix el zoom">−</button>
-                    <button type="button" id="zoom-mes" aria-label="Augmenta el zoom">+</button>
-                    <button type="button" id="vista-completa" disabled>⛶ Vista completa</button>
-                </div>
+                <section class="vista-lliure" id="arxiu" aria-label="Exploració de les troballes">
+                    <div class="collage-visor" tabindex="0" role="group" aria-label="Collage de l'exposició" aria-describedby="instruccions-collage ajuda-teclat">
+                        <div class="collage-llenc">
+                            <!-- 25 fotografies: 7 grans (3x3) i 18 petites (2x2). -->
+                            <!-- La mida de la imatge NO determina si obre una fitxa. -->
+                            <div class="collage-objecte mosaic-petit-01" data-inventari="INV-008">
+                                <img src="img/peces/Corroded Amber Beacon Relic.webp" alt="Dispositiu cilíndric amb base fosca i cúpula translúcida de color ambre, parcialment fracturada." draggable="false">
+                                <span class="inventari">INV-008</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-02" data-inventari="INV-009">
+                                <img src="img/peces/Corroded Smartphone Relic on Display.webp" alt="Objecte rectangular pla amb una pantalla fosca esquerdada i fragments interns exposats." draggable="false">
+                                <span class="inventari">INV-009</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-03" data-inventari="INV-010">
+                                <img src="img/peces/Crushed Translucent Bottle Artifact.webp" alt="Ampolla de plàstic translúcid, aixafada, deformada i sense tap." draggable="false">
+                                <span class="inventari">INV-010</span>
+                            </div>
+                            <div class="collage-objecte mosaic-gran-01" data-inventari="INV-011">
+                                <img src="img/peces/Heavily Corroded Urban Bench Exhibit.webp" alt="Banc de llistons de fusta deteriorats amb estructura metàl·lica corroïda." draggable="false">
+                                <span class="inventari">INV-011</span>
+                            </div>
+                            <button type="button" class="collage-objecte mosaic-petit-04 mosaic-interactiu" data-peca="INV-005" aria-label="Consulta la fitxa INV-005: Seient individual de fusta i metall amb un deteriorament avançat." data-inventari="INV-005">
+                                <img src="img/peces/Corroded Chair in a Museum Display.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-005</span>
+                            </button>
+                            <div class="collage-objecte mosaic-petit-05" data-inventari="INV-012">
+                                <img src="img/peces/Corroded Purple Coffee Capsule Exhibit.webp" alt="Recipient petit de color violeta, deformat i amb fragments de la superfície despresos." draggable="false">
+                                <span class="inventari">INV-012</span>
+                            </div>
+                            <button type="button" class="collage-objecte mosaic-petit-06 mosaic-interactiu" data-peca="INV-002" aria-label="Consulta la fitxa INV-002: Recipient metàl·lic cilíndric deformat, amb motius gràfics verds sobre fons negre." data-inventari="INV-002">
+                                <img src="img/peces/Corroded Monster Energy Can Relic.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-002</span>
+                            </button>
+                            <button type="button" class="collage-objecte mosaic-gran-02 mosaic-interactiu" data-peca="INV-006" aria-label="Consulta la fitxa INV-006: Estructura metàl·lica deteriorada amb dues rodes, una plataforma horitzontal i una barra transversal elevada." data-inventari="INV-006">
+                                <img src="img/peces/Corroded Scooter in a Futuristic Museum.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-006</span>
+                            </button>
+                            <div class="collage-objecte mosaic-gran-03" data-inventari="INV-013">
+                                <img src="img/peces/Deteriorated Tree in a Futuristic Gallery.webp" alt="Arbre petit amb branques esclarissades i restes de fullatge verdós i marronós, sobre una base." draggable="false">
+                                <span class="inventari">INV-013</span>
+                            </div>
+                            <button type="button" class="collage-objecte mosaic-petit-07 mosaic-interactiu" data-peca="INV-003" aria-label="Consulta la fitxa INV-003: Peça metàl·lica allargada i deteriorada amb dues obertures de dimensions diferents." data-inventari="INV-003">
+                                <img src="img/peces/Corroded Pull-Tab in Glass Display.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-003</span>
+                            </button>
+                            <div class="collage-objecte mosaic-petit-08" data-inventari="INV-014">
+                                <img src="img/peces/Decayed Navy Cap on Display.webp" alt="Gorra de color blau fosc amb visera, estrips i zones de teixit degradat." draggable="false">
+                                <span class="inventari">INV-014</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-09" data-inventari="INV-015">
+                                <img src="img/peces/Weathered Blue Foil Wrapper.webp" alt="Embolcall quadrat deteriorat amb vores dentades i un motiu circular blavós al centre." draggable="false">
+                                <span class="inventari">INV-015</span>
+                            </div>
+                            <button type="button" class="collage-objecte mosaic-gran-04 mosaic-interactiu" data-peca="INV-004" aria-label="Consulta la fitxa INV-004: Placa metàl·lica triangular deteriorada amb una representació antropomòrfica." data-inventari="INV-004">
+                                <img src="img/peces/P-18.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-004</span>
+                            </button>
+                            <button type="button" class="collage-objecte mosaic-gran-05 mosaic-interactiu" data-peca="INV-001" aria-label="Consulta la fitxa INV-001: Estructura metàl·lica deteriorada amb seient, pedals i pantalla." data-inventari="INV-001">
+                                <img src="img/peces/Rusted Exercise Bike Museum Exhibit.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-001</span>
+                            </button>
+                            <div class="collage-objecte mosaic-gran-06" data-inventari="INV-016">
+                                <img src="img/peces/Weathered Red Suitcase Exhibit.webp" alt="Maleta vermellosa deteriorada amb rodes, perforacions i una nansa extensible." draggable="false">
+                                <span class="inventari">INV-016</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-10" data-inventari="INV-017">
+                                <img src="img/peces/Weathered Coffee Cup in Futuristic Gallery.webp" alt="Got de color clar amb tapa fosca, esquerdes i fragments de la superfície despresos." draggable="false">
+                                <span class="inventari">INV-017</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-11" data-inventari="INV-018">
+                                <img src="img/peces/Decayed Pink Cat-Ear Headphones.webp" alt="Auriculars rosats deteriorats amb una diadema decorada amb orelles de gat." draggable="false">
+                                <span class="inventari">INV-018</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-12" data-inventari="INV-019">
+                                <img src="img/peces/Heavily Weathered Wireless Mouse.webp" alt="Objecte ovalat de color gris fosc amb botons, una roda central i la carcassa esquerdada." draggable="false">
+                                <span class="inventari">INV-019</span>
+                            </div>
+                            <div class="collage-objecte mosaic-gran-07" data-inventari="INV-020">
+                                <img src="img/peces/Corroded Selfie Stick Museum Display.webp" alt="Barra metàl·lica allargada i corroïda amb empunyadura, corretja i suport rectangular en un extrem." draggable="false">
+                                <span class="inventari">INV-020</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-13" data-inventari="INV-021">
+                                <img src="img/peces/Weathered Transit Cards in a Futuristic Museum.webp" alt="Dues targetes rectangulars deteriorades amb inscripcions, una dins d’una funda translúcida oberta." draggable="false">
+                                <span class="inventari">INV-021</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-14" data-inventari="INV-022">
+                                <img src="img/peces/Corroded Rose-Gold Beauty Device.webp" alt="Dispositiu de mà de color rosat metàl·lic, amb un capçal circular i zones de carcassa fracturades." draggable="false">
+                                <span class="inventari">INV-022</span>
+                            </div>
+                            <button type="button" class="collage-objecte mosaic-petit-15 mosaic-interactiu" data-peca="INV-007" aria-label="Consulta la fitxa INV-007: Parell de peces de calçat deteriorades amb compartiments independents per als dits dels peus." data-inventari="INV-007">
+                                <img src="img/peces/Weathered Five-Toe Shoes on Display.webp" alt="" draggable="false">
+                                <span class="inventari" aria-hidden="true">INV-007</span>
+                            </button>
+                            <div class="collage-objecte mosaic-petit-16" data-inventari="INV-023">
+                                <img src="img/peces/Weathered Catalan Snack Wrapper.webp" alt="Embolcall rectangular ataronjat, deteriorat i amb diverses línies de text impreses." draggable="false">
+                                <span class="inventari">INV-023</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-17" data-inventari="INV-024">
+                                <img src="img/peces/Weathered Red “No Molesteu” Door Hanger.webp" alt="Placa allargada vermella amb una obertura circular i la inscripció «NO MOLESTEU»." draggable="false">
+                                <span class="inventari">INV-024</span>
+                            </div>
+                            <div class="collage-objecte mosaic-petit-18" data-inventari="INV-025">
+                                <img src="img/peces/Worn Soccer Ball Artifact.webp" alt="Pilota aixafada amb panells clars i foscos, esquerdes i fragments despresos." draggable="false">
+                                <span class="inventari">INV-025</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Franja inferior separada de les imatges -->
+                    <div class="instruccions-exploracio">
+                        <span class="arxiu-explora" aria-hidden="true">Explora l'exposició</span>
+                        <p id="instruccions-collage">Arrossega les fotos per reubicar-les (teclat: Tab, Majúscules + fletxes) · roda per apropar-te · contorn lluminós: fitxa disponible.</p>
+                        <span class="sr-only" id="ajuda-teclat">En vista completa, Tab per seleccionar una peça i Majúscules més una fletxa per reubicar-la. Fletxa amunt per tornar a la introducció. Amb zoom, les quatre fletxes desplacen el collage.</span>
+                        <span class="sr-only" id="ordre-estat" role="status" aria-atomic="true"></span>
+                    </div>
+                    <div class="controls-exploracio" role="group" aria-label="Controls del collage">
+                        <div class="controls-zoom" role="group" aria-label="Controls de zoom">
+                            <button type="button" id="zoom-menys" aria-label="Redueix el zoom" disabled>−</button>
+                            <button type="button" id="zoom-mes" aria-label="Augmenta el zoom">+</button>
+                            <button type="button" id="vista-completa" disabled>⛶ Vista completa</button>
+                        </div>
+                    </div>
+                </section>
             </div>
         </main>
     </div>
 
     <!-- =========================================================
-         MODAL DE PRESENTACIÓ
-         ========================================================= -->
-    <dialog id="modal-presentacio" class="modal-presentacio" aria-labelledby="titol-presentacio">
-        <button type="button" class="modal-tancar" data-tancar-presentacio aria-label="Tanca la presentació">&times;</button>
-        <div class="presentacio-text">
-            <h2 id="titol-presentacio">Benvinguts a l'exposició</h2>
-            <p>Aquesta exposició reuneix una selecció d'objectes del segle XXI recuperats en diversos jaciments arqueològics. El seu estudi ens permet aproximar-nos als hàbits, les creences i les formes de vida d'una societat de la qual ens separen mil anys.</p>
-            <p>Podeu explorar lliurement les peces exposades o seguir una visita guiada que estableix relacions entre les diferents troballes i les seves possibles interpretacions.</p>
-            <button type="button" class="presentacio-explorar" data-tancar-presentacio>Explora l'exposició <span aria-hidden="true">&rarr;</span></button>
-        </div>
-    </dialog>
-
-    <!-- =========================================================
          MODAL DE FITXA
          ========================================================= -->
     <dialog id="modal-fitxa" class="modal-fitxa" aria-labelledby="fitxa-titol">
-        <div class="fitxa-capcalera">
-            <h2 id="fitxa-titol">Fitxa arqueològica</h2>
-            <button type="button" id="tancar-fitxa" class="fitxa-tancar" aria-label="Tanca la fitxa">&times;</button>
+        <div class="arxiu-capcalera fitxa-capcalera">
+            <div class="arxiu-marca-fila">
+                <div class="arxiu-marca">
+                    <img src="img/logotip-iac.svg" width="56" height="48" alt="">
+                    <span><strong>IAC</strong><small>Institut d’Arqueologia<br>Contemporània</small></span>
+                </div>
+                <div class="arxiu-titol">
+                    <span class="arxiu-rubrica">Exposició / Arxiu digital</span>
+                    <p class="arxiu-nom">Fragments d'una societat desapareguda</p>
+                </div>
+                <button type="button" id="tancar-fitxa" class="fitxa-tancar" aria-label="Tanca la fitxa" autofocus>&times;</button>
+            </div>
         </div>
-        <div class="fitxa-contingut">
-            <div class="fitxa-imatge">
+        <section class="fitxa-contingut" aria-label="Contingut de la fitxa">
+            <figure class="fitxa-imatge">
                 <img id="fitxa-imatge" src="img/peces/P-18.webp" alt="" hidden>
-            </div>
-            <div class="fitxa-informacio">
-                <h3>Descripció</h3>
-                <p id="fitxa-descripcio"></p>
-                <h3>Hipòtesi arqueològica</h3>
-                <p id="fitxa-hipotesi"></p>
-            </div>
-        </div>
+                <figcaption>ARXIU FOTOGRÀFIC / IAC</figcaption>
+            </figure>
+            <section class="fitxa-informacio" aria-label="Descripció i hipòtesi" tabindex="0">
+                <h2 class="fitxa-inventari" id="fitxa-titol">Fitxa arqueològica</h2>
+                <section>
+                    <span class="fitxa-numero" aria-hidden="true">01</span>
+                    <h3>Descripció</h3>
+                    <p id="fitxa-descripcio"></p>
+                </section>
+                <section>
+                    <span class="fitxa-numero" aria-hidden="true">02</span>
+                    <h3>Hipòtesi arqueològica</h3>
+                    <p id="fitxa-hipotesi"></p>
+                </section>
+            </section>
+        </section>
         <div class="fitxa-navegacio" role="group" aria-label="Navegació entre peces">
             <button type="button" id="fitxa-anterior" disabled>&lsaquo; Peça anterior</button>
             <span id="fitxa-indicador" aria-live="polite" aria-atomic="true"></span>

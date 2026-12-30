@@ -6,37 +6,38 @@
     color-scheme: dark;
 
     /* Paleta cromàtica */
-    --color-fons: #192B35;
-    --color-capcalera: #203844;
-    --color-text: #E6EFF3;
-    --color-enllac: #DFEEF4;
-    --color-hover: #9BD4E3;
-    --color-linia: #4D6674;
-    --color-inactiu: #9AACB5;
-    --color-focus: #87D9EE;
-    --color-reflexio-fons: #335365;
-    --color-reflexio-text: #F4F7F9;
-    --color-reflexio-paragraf: #DFEAF0;
-    --color-modal-fons: #25414F;
-    --color-modal-vora: #698896;
-    --color-boto-principal-fons: #C1E4EF;
-    --color-boto-principal-hover: #D9F0F6;
-    --color-boto-principal-text: #16313D;
-    --color-control-fons: #294552;
-    --color-control-hover: #395C6B;
-    --color-control-text: #E6EFF3;
-    --color-control-vora: #658A9B;
-    --color-badge-fons: rgba(23, 43, 53, 0.94);
-    --color-badge-vora: #D4E6ED;
-    --color-badge-text: #F1F7F9;
-    --color-backdrop: rgba(4, 11, 14, 0.7);
+    --color-fons: #081820;
+    --color-capcalera: #102630;
+    --color-text: #E6F4F6;
+    --color-hover: #76D6DF;
+    --color-linia: #547782;
+    --color-inactiu: #A3C7D0;
+    --color-focus: #76D6DF;
+    --color-reflexio-paragraf: #C5D9DE;
+    --color-modal-fons: #10252E;
+    --color-boto-principal-fons: #9CD8E4;
+    --color-boto-principal-text: #08212B;
+    --color-control-fons: #102630;
+    --color-control-hover: #244A57;
+    --color-control-text: #D6E8ED;
+    --color-control-vora: #7295A0;
+    --color-backdrop: rgba(4, 11, 16, 0.79);
+
+    /* Identitat institucional */
+    --color-marca: #B9DBE4;
+    --color-arxiu-text: #D4E6EB;
+    --color-arxiu-accent: #A3DCE6;
+    --color-focus-capcalera: #FFD183;
+    --alcada-capcalera: 108px;
 
     /* Tipografia */
-    --font-general: Arial, sans-serif;
-    --font-editorial: Georgia, serif;
+    --font-general: system-ui, sans-serif;
+    --font-tecnica: ui-monospace, monospace;
 
     /* Dimensions compartides */
-    --marge-lateral-pagina: 2.5rem;
+    --mida-titol-intro: clamp(36px, 6.6vw, 104px);
+    --mida-text-intro: clamp(15px, 1.3vw, 20px);
+    --espai-intro: clamp(24px, 10vh, 100px);
 }
 
 /* =========================================================
@@ -70,113 +71,361 @@ body {
    3. CAPÇALERA I NAVEGACIÓ
    ========================================================= */
 
-/* Capçalera */
-header {
+/* Capçalera institucional compartida. */
+.arxiu-capcalera {
     position: sticky;
     top: 0;
     z-index: 10;
-    background-color: var(--color-capcalera);
-    padding: 0 var(--marge-lateral-pagina);
-}
-
-header h1 {
-    margin: 0;
-    padding: 1rem 0;
-    font-size: 2rem;
-    line-height: 1.2;
-    font-weight: bold;
+    flex: none;
+    width: 100%;
+    min-height: var(--alcada-capcalera);
+    padding: 0 2.6vw;
+    background: linear-gradient(110deg, var(--color-capcalera), #0A1C24);
+    color: var(--color-arxiu-text);
+    font: 400 16px/1.2 var(--font-general);
     border-bottom: 1px solid var(--color-linia);
 }
 
-/* Contenidor de navegació */
-header nav {
+.arxiu-marca-fila {
+    min-height: 69px;
+    display: grid;
+    grid-template-columns: clamp(170px, 16vw, 244px) minmax(0, 1fr) 52px;
+    align-items: center;
+    gap: clamp(12px, 2vw, 28px);
+    border-bottom: 1px solid var(--color-linia);
+}
+
+.arxiu-marca {
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0;
-    border-bottom: 1px solid var(--color-linia);
+    gap: 12px;
+    height: 100%;
+    padding-right: 14px;
+    color: var(--color-marca);
+    border-right: 1px solid var(--color-linia);
 }
 
-/* Menú de les modalitats de visita */
-.menu-vistes {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    gap: 1.5rem;
+.arxiu-marca img {
+    width: clamp(28px, 3vw, 48px);
+    height: auto;
+    flex: none;
 }
 
-nav a {
-    color: var(--color-enllac);
-    text-decoration: none;
-    font-weight: 500;
-}
-
-.menu-vistes a {
+.arxiu-marca strong {
     display: block;
-    padding: 0.8rem 0;
-    border-bottom: 3px solid transparent;
+    font-size: clamp(14px, 1.45vw, 22px);
+    line-height: 1.05;
+    letter-spacing: 0.025em;
 }
 
-.menu-vistes a[aria-current="page"] {
-    font-weight: bold;
-    border-bottom-color: var(--color-enllac);
+.arxiu-marca small {
+    display: block;
+    margin-top: 3px;
+    font-size: 9px;
+    line-height: 1.25;
+    text-transform: uppercase;
+    letter-spacing: 0.035em;
 }
 
-/* Botó Sobre l'exposició */
-.boto-sobre {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-    padding: 0.8rem 0;
-    border: none;
-    background: none;
-    color: var(--color-enllac);
-    font: inherit;
-    cursor: pointer;
-}
-
-.boto-sobre:disabled {
-    color: var(--color-inactiu);
-    cursor: default;
-}
-
-/* Pictograma d'informació */
-.icona-info {
-    display: inline-flex;
-    align-items: center;
+.arxiu-titol {
+    position: relative;
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
     justify-content: center;
-    width: 1.5rem;
-    height: 1.5rem;
-    border: 2px solid currentColor;
+    gap: 2px;
+    min-width: 0;
+    padding: 4px 0;
+}
+
+.arxiu-titol::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 63%;
+    height: 2px;
+    background: var(--color-arxiu-accent);
+    clip-path: polygon(0 0, 100% 0, 98% 100%, 0 100%);
+}
+
+.arxiu-rubrica {
+    font: 600 10px/1.2 var(--font-tecnica);
+    text-transform: uppercase;
+    letter-spacing: 0.23em;
+    color: #A8C3CC;
+}
+
+.arxiu-nom {
+    margin: 0;
+    font: 650 clamp(16px, 2.1vw, 32px)/1.16 var(--font-general);
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+
+.arxiu-trama {
+    height: 38px;
+    opacity: 0.8;
+    background: repeating-linear-gradient(130deg, transparent 0 9px, #86B1BF 9px 10px, transparent 10px 15px);
+}
+
+.arxiu-nav {
+    min-height: 39px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    font: 600 13px/1.2 var(--font-general);
+}
+
+.arxiu-pestanyes {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.arxiu-pestanyes a {
+    display: grid;
+    place-items: center;
+    min-width: 128px;
+    min-height: 32px;
+    padding: 9px 23px 10px;
+    text-decoration: none;
+    color: #B7D5DD;
+    background: #142F3A;
+    clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 100%, 0 100%);
+    transition: background 0.18s, color 0.18s;
+    font-weight: 650;
+}
+
+.arxiu-pestanyes a[aria-current="page"] {
+    color: var(--color-boto-principal-text);
+    background: var(--color-boto-principal-fons);
+}
+
+.arxiu-pestanyes a:not([aria-current]):hover {
+    background: var(--color-control-hover);
+    color: white;
+}
+
+.arxiu-linia {
+    height: 9px;
+    flex: 1;
+    align-self: flex-end;
+    margin-right: 12px;
+    background: repeating-linear-gradient(90deg, transparent 0 14px, #54778255 14px 15px);
+    border-bottom: 1px solid var(--color-arxiu-accent);
+}
+
+.arxiu-sobre {
+    display: flex;
+    align-items: center;
+    align-self: center;
+    gap: 9px;
+    padding: 6px;
+    color: #C5DCE3;
+    background: none;
+    border: 0;
+    font: 650 13px/1.3 var(--font-general);
+    cursor: pointer;
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.arxiu-info {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 22px;
+    height: 22px;
+    border: 1px solid currentColor;
     border-radius: 50%;
-    font-size: 0.9rem;
-    font-weight: bold;
-    line-height: 1;
+    font: 600 13px/1 var(--font-general);
+}
+
+.arxiu-sobre:hover {
+    color: white;
+    background: #24424C;
+}
+
+/* El focus de les pestanyes ha de ser visible dins la geometria angular. */
+.arxiu-pestanyes li:focus-within a:focus-visible {
+    outline: 2px dashed var(--color-focus-capcalera);
+    outline-offset: -5px;
+    box-shadow: inset 0 0 0 4px #08212B;
+}
+
+.arxiu-sobre:focus-visible {
+    outline: 2px dashed var(--color-focus-capcalera);
+    outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .arxiu-pestanyes a {
+        transition: none;
+    }
 }
 
 /* =========================================================
    4. VISTA LLIURE (INDEX.HTML) - MOSAIC 25 IMATGES
    ========================================================= */
 
-body[data-vista="lliure"] .contenidor-pagina {
-    height: 100dvh;
-    display: flex;
-    flex-direction: column;
+/* Introducció i recorregut d'entrada. Sense JavaScript, o quan
+   no es pot animar, les dues seccions es mantenen en flux normal. */
+.recorregut-lliure {
+    --alcada-escenari: max(360px, calc(100dvh - var(--capcalera-real, var(--alcada-capcalera))));
+    position: relative;
 }
+
+.benvinguda {
+    position: relative;
+    display: grid;
+    align-items: start;
+    min-height: var(--alcada-escenari);
+    padding: var(--espai-intro) 9vw 24px;
+    background: radial-gradient(ellipse at 75% 65%, #183943, #0B1C23 65%);
+    isolation: isolate;
+    overflow: hidden;
+    scroll-margin-top: var(--capcalera-real, var(--alcada-capcalera));
+}
+
+.benvinguda-contingut {
+    position: relative;
+    width: 100%;
+    max-width: 1100px;
+    z-index: 1;
+}
+
+.benvinguda-any {
+    position: absolute;
+    right: -0.04em;
+    bottom: -0.18em;
+    color: #21434B;
+    opacity: 0.5;
+    font: 800 38vw/0.9 var(--font-general);
+    letter-spacing: -0.11em;
+    pointer-events: none;
+    user-select: none;
+    z-index: -1;
+}
+
+.entrada-etiqueta {
+    margin: 0 0 18px;
+    color: var(--color-hover);
+    font: 600 12px/1.5 var(--font-tecnica);
+    letter-spacing: 0.13em;
+}
+
+.intro-titol {
+    margin: 0 0 24px;
+    color: var(--color-text);
+    font: 500 var(--mida-titol-intro)/1.02 var(--font-general);
+    letter-spacing: -0.065em;
+    text-wrap: balance;
+}
+
+.intro-text {
+    max-width: 680px;
+    margin: 0;
+    color: #B7CBD0;
+    font: 400 var(--mida-text-intro)/1.55 var(--font-general);
+}
+
+.intro-text p {
+    margin: 0 0 14px;
+}
+
+.intro-accio {
+    display: inline-flex;
+    align-items: center;
+    gap: 24px;
+    padding: 12px 0;
+    margin: 12px 0 0;
+    border: 0;
+    border-bottom: 1px solid var(--color-hover);
+    color: var(--color-text);
+    background: transparent;
+    text-decoration: none;
+    font: 600 16px/1.3 var(--font-general);
+    cursor: pointer;
+}
+
+.intro-accio span { color: var(--color-hover); font-size: 22px; }
+.intro-accio:hover { color: var(--color-hover); }
+
+.intro-accio:focus-visible,
+.intro-titol:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+.entrada-pista {
+    display: block;
+    margin-top: 12px;
+    font: 11px/1.4 var(--font-tecnica);
+    color: #A6BBC1;
+}
+
+.entrada-marge {
+    position: absolute;
+    right: 4vw;
+    bottom: 2.5vh;
+    color: #B7CBD0;
+    font: 11px/1.3 var(--font-tecnica);
+    letter-spacing: 0.09em;
+}
+
+.entrada-marge span { color: var(--color-hover); }
+
+/* Activem l'escena fixa només quan les dimensions i les preferències
+   de moviment permeten mostrar-la sense retallar els continguts. */
+.recorregut-lliure.entrada-animada {
+    height: calc(var(--alcada-escenari) * 2);
+}
+
+.entrada-animada .escenari-entrada {
+    position: sticky;
+    top: var(--capcalera-real, var(--alcada-capcalera));
+    height: var(--alcada-escenari);
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.entrada-animada .benvinguda,
+.entrada-animada .vista-lliure {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    min-height: 0;
+}
+
+.entrada-animada .benvinguda {
+    z-index: 2;
+    opacity: var(--opacitat-intro, 1);
+    transform: translateY(var(--desplacament-intro, 0px));
+}
+
+.entrada-animada .vista-lliure {
+    z-index: 1;
+    opacity: var(--opacitat-arxiu, 0);
+    transform: translateY(var(--desplacament-arxiu, 0px));
+}
+
+.escenari-entrada [inert] { pointer-events: none; }
 
 /* Zona del collage i franja inferior separada. */
 .vista-lliure {
-    flex: 1;
     display: grid;
+    height: var(--alcada-escenari);
+    scroll-margin-top: var(--capcalera-real, var(--alcada-capcalera));
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-rows: minmax(0, 1fr) auto;
-    column-gap: 2rem;
     position: relative;
     min-height: 0;
     overflow: hidden;
-    padding-top: 1.25rem; /* Separació entre la capçalera i el mosaic. */
+    background: radial-gradient(ellipse at 50% 45%, #1c3942, #081820 72%);
 }
 
 .collage-visor {
@@ -189,17 +438,17 @@ body[data-vista="lliure"] .contenidor-pagina {
     overflow: clip;
     user-select: none;
     touch-action: none;
+    background-image: linear-gradient(#76d6df08 1px, transparent 1px),
+                      linear-gradient(90deg, #76d6df08 1px, transparent 1px);
+    background-size: 50px 50px;
 }
 
 .collage-visor:focus-visible {
-    outline: 3px solid var(--color-focus);
+    outline: 3px solid var(--color-focus-capcalera);
     outline-offset: -3px;
 }
 
-/* 15 columnes x 9 files. Cada cel·la té relació 4:3 aproximada.
-   7 imatges grans ocupen 3 x 3 cel·les i 18 petites ocupen 2 x 2.
-   Així les imatges grans tenen 1,5 cops l'amplada de les petites.
-   La retícula queda completament ocupada, sense forats interiors. */
+/* Retícula fixa de 15 x 9 cel·les, sense superposicions. */
 .collage-llenc {
     position: absolute;
     top: 50%;
@@ -210,9 +459,10 @@ body[data-vista="lliure"] .contenidor-pagina {
     display: grid;
     grid-template-columns: repeat(15, minmax(0, 1fr));
     grid-template-rows: repeat(9, minmax(0, 1fr));
-    gap: 3px;
-    padding: 4px;
+    gap: 8px;
+    padding: 12px;
     background: transparent;
+    will-change: transform;
 }
 
 .collage-objecte {
@@ -220,15 +470,15 @@ body[data-vista="lliure"] .contenidor-pagina {
     display: block;
     min-width: 0;
     min-height: 0;
-    padding: 0;
+    padding: 4px;
     margin: 0;
-    overflow: hidden;
-    background: transparent;
+    border: 1px solid #45636d;
+    background: #0b2028;
     color: var(--color-text);
     font: inherit;
+    isolation: isolate;
 }
 
-/* Les fotografies es mostren completes, sense retallar-les. */
 .collage-objecte img {
     display: block;
     width: 100%;
@@ -240,54 +490,77 @@ body[data-vista="lliure"] .contenidor-pagina {
     -webkit-user-drag: none;
 }
 
-/* Mida i interactivitat són propietats independents. */
-.mosaic-interactiu {
-    border: 0;
-    cursor: pointer;
-    transition: box-shadow 0.2s ease;
-}
-
-/* Contorn de les peces interactives en passar-hi el cursor */
-.mosaic-interactiu:hover {
+.inventari {
+    position: absolute;
+    bottom: 8px;
+    left: 8px;
     z-index: 2;
-    box-shadow: 0 0 0 3px var(--color-hover);
+    padding: 4px 6px;
+    border: 1px solid #51717a;
+    background: #081820dc;
+    color: var(--color-text);
+    font: 600 11px/1.2 var(--font-tecnica);
+    letter-spacing: 0.05em;
+    pointer-events: none;
 }
 
-.mosaic-interactiu:focus-visible {
-    outline: 4px solid var(--color-focus);
-    outline-offset: -4px;
+/* El contorn lluminós identifica exclusivament les peces amb fitxa. */
+.mosaic-interactiu {
+    border-color: var(--color-hover);
+    cursor: pointer;
+    transition: box-shadow 0.25s;
 }
 
-/* Contorn de focus bicolor per mantenir la visibilitat sobre fotografies. */
-.mosaic-interactiu:focus-visible::after,
-.collage-visor:focus-visible::after {
+.mosaic-interactiu .inventari {
+    border-color: var(--color-hover);
+    color: #b8f5f4;
+}
+
+.mosaic-interactiu::before {
     content: "";
     position: absolute;
-    inset: 4px;
-    border: 2px solid var(--color-fons);
+    inset: 0;
+    border: 2px solid var(--color-hover);
     pointer-events: none;
     z-index: 3;
+    animation: contorn-pols 4s ease-in-out infinite;
 }
 
-.collage-visor:focus-visible::after {
-    inset: 3px;
+@keyframes contorn-pols {
+    0%, 100% { opacity: 0.55; box-shadow: 0 0 2px #76d6df44; }
+    50% { opacity: 1; box-shadow: 0 0 10px #76d6df70; }
 }
 
-.objecte-info {
+.mosaic-interactiu:hover {
+    z-index: 2;
+    box-shadow: 0 0 12px #76d6df75;
+}
+
+.mosaic-interactiu:hover::before,
+.mosaic-interactiu:focus-visible::before {
+    animation: none;
+    opacity: 1;
+    border-color: #b8f5f4;
+}
+
+/* El focus és discontinu i ambre, diferent del contorn d'inventari. */
+.collage-objecte:focus-visible {
+    outline: 2px dashed var(--color-focus-capcalera);
+    outline-offset: -7px;
+}
+
+.collage-objecte:focus-visible::after {
+    content: "";
     position: absolute;
-    z-index: 1;
-    top: 0.6rem;
-    right: 0.6rem;
-    display: grid;
-    place-items: center;
-    width: 2rem;
-    height: 2rem;
-    border: 2px solid var(--color-badge-vora);
-    border-radius: 50%;
-    background-color: var(--color-badge-fons);
-    color: var(--color-badge-text);
-    font-weight: bold;
-    line-height: 1;
+    inset: 9px;
+    border: 1px solid var(--color-fons);
+    pointer-events: none;
+    z-index: 4;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .mosaic-interactiu { transition: none; }
+    .mosaic-interactiu::before { animation: none; opacity: 1; }
 }
 
 /* Posicions individuals: classes corresponents a index.html. */
@@ -322,7 +595,23 @@ body[data-vista="lliure"] .contenidor-pagina {
     grid-column: 1;
     grid-row: 2;
     max-width: 75rem;
-    padding: 1rem 0 1rem var(--marge-lateral-pagina);
+    padding: 0.7rem 0 0.7rem 4vw;
+    align-self: center;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    font: 12px/1.45 var(--font-general);
+    color: #b7cbd0;
+}
+
+.arxiu-explora {
+    font: 700 11px/1.3 var(--font-general);
+    text-transform: uppercase;
+    letter-spacing: 0.07em;
+    color: #c8e4ea;
+    border-right: 1px solid var(--color-linia);
+    padding-right: 14px;
+    white-space: nowrap;
 }
 
 .instruccions-exploracio p {
@@ -336,47 +625,37 @@ body[data-vista="lliure"] .contenidor-pagina {
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.75rem 1.5rem;
-    padding: 1rem var(--marge-lateral-pagina) 1rem 0;
+    gap: 0.45rem;
+    padding: 0.7rem 4vw 0.7rem 1rem;
 }
 
-.controls-desplacament,
 .controls-zoom {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: 0.75rem;
+    gap: 0.4rem;
 }
 
 /* Controls amb una presència visual coherent amb el menú superior. */
 .controls-exploracio button {
-    min-height: 2.75rem;
+    min-height: 36px;
     padding: 0.55rem 1rem;
     border: 1px solid var(--color-control-vora);
-    border-radius: 0.25rem;
+    border-radius: 0;
     background-color: var(--color-control-fons);
     color: var(--color-control-text);
-    font: inherit;
-    font-weight: 500;
-    line-height: 1.2;
+    font: 500 12px/1.2 var(--font-general);
     cursor: pointer;
 }
 
-/* Botons direccionals i de zoom amb la mateixa mida mínima. */
-.controls-desplacament button,
+/* Botons de zoom amb la mateixa mida mínima. */
 #zoom-menys,
 #zoom-mes {
-    min-width: 2.75rem;
+    min-width: 36px;
     padding: 0;
-    font-size: 1.4rem;
+    font-size: 19px;
     font-weight: 600;
-}
-
-/* Correcció de l'alineació vertical de les fletxes horitzontals. */
-.controls-desplacament button[data-desplacament="ArrowLeft"],
-.controls-desplacament button[data-desplacament="ArrowRight"] {
-    padding-bottom: 0.5rem;
 }
 
 .controls-exploracio button:hover:not(:disabled) {
@@ -402,405 +681,915 @@ body[data-vista="lliure"] .contenidor-pagina {
     cursor: grabbing;
 }
 
+/* Reordenació: mateixa retícula, amb una còpia visual temporal de la peça. */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.collage-visor.vista-completa .collage-objecte {
+    cursor: grab;
+}
+
+.collage-visor.ordenant-peca,
+.collage-visor.ordenant-peca .collage-objecte {
+    cursor: grabbing;
+}
+
+.collage-visor.ordenant-peca .peca-en-moviment {
+    opacity: 0.13;
+}
+
+.ordre-fantasma {
+    position: fixed;
+    z-index: 30;
+    pointer-events: none;
+    margin: 0;
+    padding: 4px;
+    overflow: hidden;
+    border: 1px solid #45636d;
+    background: #102730;
+    opacity: 0.97;
+    box-shadow: 0 12px 28px #000b;
+}
+
+.ordre-fantasma.amb-fitxa {
+    border: 2px solid var(--color-hover);
+    box-shadow: 0 12px 28px #000b, 0 0 10px #76d6df80;
+}
+
+.ordre-fantasma img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    pointer-events: none;
+}
+
 /* =========================================================
    5. VISTA GUIADA (VISTA-GUIADA.HTML)
    ========================================================= */
 
 /* Contenidor principal */
-body[data-vista="guiada"] main {
-    width: 90%;
-    max-width: 1100px;
-    margin: 0 auto;
-}
-
-/* Espaiats generals de la visita guiada */
 .vista-guiada {
-    padding: 2.5rem 0 3rem;
+    --header: var(--alcada-capcalera);
+    --alcada-escenari: max(360px, calc(100dvh - var(--header)));
+    --bg: var(--color-fons);
+    --ink: var(--color-text);
+    --muted: #B7CBD0;
+    --accent: var(--color-hover);
+    width: 100%;
 }
 
-/* Introducció */
-.guia-introduccio {
-    padding-bottom: 2rem;
-    margin-bottom: 3rem;
-    border-bottom: 1px solid var(--color-linia);
+/* Presentació general superposada al recorregut: l'scroll propi conserva
+   intacta la posició del document i de les escenes guiades. */
+html.presentacio-guiada-oberta {
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
-.guia-introduccio h2 {
-    margin: 0 0 1rem;
-    font-family: var(--font-editorial);
-    font-size: 2.5rem;
+.presentacio-guiada {
+    position: fixed;
+    z-index: 9;
+    inset: var(--capcalera-real, var(--alcada-capcalera)) 0 0;
+    --alcada-escenari: calc(100dvh - var(--capcalera-real, var(--alcada-capcalera)));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: none;
 }
 
-/* Format compartit dels paràgrafs d’introducció i reflexió */
-.guia-introduccio p,
-.guia-reflexio p {
-    margin: 0 0 1rem;
-    text-align: justify;
-    hyphens: auto;
+.presentacio-guiada[hidden] {
+    display: none;
 }
 
-/* Eliminem el marge inferior de l'últim paràgraf */
-.guia-introduccio p:last-child,
-.guia-reflexio p:last-child {
-    margin-bottom: 0;
+.presentacio-recorregut {
+    padding-bottom: max(100px, 55dvh);
 }
 
-/* Blocs de presentació de peces */
-.guia-peca {
+.presentacio-guiada.presentacio-fixa .benvinguda {
+    position: sticky;
+    top: 0;
+}
+
+.presentacio-guiada .benvinguda {
+    opacity: var(--opacitat-presentacio, 1);
+    transform: translateY(var(--desplacament-presentacio, 0px));
+}
+
+html.presentacio-guiada-oberta .vista-guiada .progress {
+    visibility: hidden;
+}
+
+/* Motor de scrollytelling i composicions validades. */
+
+.vista-guiada .scene {
+    scroll-margin-top: var(--header);
+}
+.vista-guiada .stage {
+    position: relative;
+    isolation: isolate;
+    min-height: calc(100vh - var(--header));
+    padding: 80px 7vw 70px;
     display: grid;
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-columns: 1.2fr 1fr;
+    gap: 5vw;
     align-items: center;
-    gap: 3rem;
-    margin-bottom: 3.5rem;
+    overflow: hidden;
+    background: var(--bg);
+    border-top: 1px solid #29444e;
 }
-
-/* Fotografies de les peces de la visita guiada */
-.guia-peca-imatge img {
+.vista-guiada .atmosphere {
+    position: absolute;
+    z-index: -1;
+    inset: -10%;
+    background: radial-gradient(ellipse at 28% 50%,#173b45,transparent 65%);
+    pointer-events: none;
+    transform: translateX(var(--bg-x,0));
+}
+.vista-guiada .right .atmosphere {
+    background: radial-gradient(ellipse at 72% 45%,#173b45,transparent 65%);
+}
+.vista-guiada .scene-label {
+    position: absolute;
+    top: 24px;
+    left: 7vw;
+    right: 7vw;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font: 12px ui-monospace,monospace;
+    letter-spacing: .13em;
+}
+.vista-guiada .artifact {
+    margin: 0;
+}
+.vista-guiada .artifact img {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
+    border: 1px solid #50717a;
 }
-
-/* Textos */
-.guia-peca-text h3 {
-    margin: 0 0 1rem;
-    font-family: var(--font-editorial);
-    font-size: 2rem;
+.vista-guiada .story p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: clamp(15px,1.2vw,19px);
+    margin: 0 0 16px;
 }
-
-.guia-peca-text p {
-    margin: 0 0 1.5rem;
-}
-
-/* Accés a la fitxa individual */
-.guia-enllac-fitxa {
-    padding: 0;
-    border: none;
-    background: none;
-
-    color: var(--color-enllac);
-    font: inherit;
-
-    text-decoration: underline;
-    text-underline-offset: 0.25rem;
-
-    cursor: pointer;
-}
-
-/* Blocs de reflexió */
-.guia-reflexio {
-    padding: 3rem;
-    margin-bottom: 3.5rem;
-    background-color: var(--color-reflexio-fons);
-    color: var(--color-reflexio-text);
-    text-align: left;
-}
-
-.guia-reflexio h3 {
-    margin: 0 0 1.25rem;
-    font-family: var(--font-editorial);
-    font-size: clamp(2rem, 3.4vw, 3rem);
-    font-weight: normal;
-    line-height: 1.2;
-}
-
-/* Color específic dels paràgrafs de reflexió */
-.guia-reflexio p {
-    color: var(--color-reflexio-paragraf);
-}
-
-/* Peces amb composició invertida */
-.guia-peca-invertida {
-    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-}
-
-.guia-peca-invertida .guia-peca-imatge {
+.vista-guiada .right .artifact {
     grid-column: 2;
     grid-row: 1;
 }
-
-.guia-peca-invertida .guia-peca-text {
+.vista-guiada .right .story {
     grid-column: 1;
     grid-row: 1;
 }
-
-/* Aparició progressiva de les fotografies i els textos en fer scroll. */
-.vista-guiada.animacions-scroll-actives .guia-peca-imatge,
-.vista-guiada.animacions-scroll-actives .guia-peca-text {
-    opacity: 0;
-    transform: translateY(16px);
-    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.vista-guiada .reflection .stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: #10252d;
 }
-
-.vista-guiada.animacions-scroll-actives .guia-element-visible {
-    opacity: 1;
-    transform: translateY(0);
+.vista-guiada .reflection .atmosphere {
+    background: radial-gradient(ellipse at 50% 30%,#21404a,transparent 70%);
 }
-
-/* Mostrem immediatament la peça si algun dels seus elements rep el focus. */
-.vista-guiada.animacions-scroll-actives .guia-peca:focus-within .guia-peca-imatge,
-.vista-guiada.animacions-scroll-actives .guia-peca:focus-within .guia-peca-text {
-    opacity: 1;
-    transform: none;
-    transition: none;
+.vista-guiada .reflection-inner {
+    width: min(100%,1080px);
+    margin: auto;
+    display: grid;
+    grid-template-columns: .9fr 1.15fr;
+    align-items: center;
+    gap: 6vw;
 }
-
-@media (prefers-reduced-motion: reduce) {
-    .vista-guiada.animacions-scroll-actives .guia-peca-imatge,
-    .vista-guiada.animacions-scroll-actives .guia-peca-text {
-        opacity: 1;
+.vista-guiada .reflection-heading h3 {
+    font-size: clamp(36px,4.7vw,75px);
+}
+.vista-guiada .reflection-copy {
+    border-left: 1px solid #50717a;
+    padding-left: 3vw;
+}
+.vista-guiada .reflection-copy p {
+    margin: 0 0 18px;
+    font-size: clamp(15px,1.35vw,20px);
+    color: var(--muted);
+}
+.vista-guiada .reflection-copy p:last-child {
+    color: var(--ink);
+    margin-bottom: 0;
+}
+@media (max-width:899px) {
+    .vista-guiada .stage,.vista-guiada .reflection .stage,.vista-guiada .reflection-inner {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+    .vista-guiada .stage {
+        padding: 65px 7vw 48px;
+    }
+    .vista-guiada .right .artifact,.vista-guiada .right .story {
+        grid-column: auto;
+        grid-row: auto;
+    }
+    .vista-guiada .reflection-copy {
+        border-left: 0;
+        padding-left: 0;
+    }
+}
+@media (max-height:649px) and (min-width:900px) {
+    .vista-guiada .stage {
+        padding-block: 62px 35px;
+    }
+}
+/* Composicions i transicions del recorregut guiat. */
+.vista-guiada .sequence {
+    scroll-margin-top: var(--header);
+}
+.vista-guiada .sequence-rail,
+.vista-guiada .detail,
+.vista-guiada .artifact .fragment,
+.vista-guiada .type-motif {
+    display: none;
+}
+@media (min-width: 1050px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    .vista-guiada.guia-animada .sequence {
+        height: calc(var(--travel,1400px) + 100vh - var(--header));
+    }
+    .vista-guiada.guia-animada .viewport {
+        position: sticky;
+        top: var(--header);
+        height: calc(100vh - var(--header));
+        isolation: isolate;
+        overflow: hidden;
+        background: #081820;
+    }
+    .vista-guiada.guia-animada .scene {
+        position: absolute;
+        inset: 0;
+        opacity: var(--alpha,0);
+        visibility: var(--visible,hidden);
+        z-index: var(--layer,0);
+        pointer-events: none;
+    }
+    .vista-guiada.guia-animada .stage {
+        position: absolute;
+        inset: 0;
+        min-height: 0;
+        height: 100%;
+        display: block;
+        padding: 0;
+        border: 0;
+        overflow: hidden;
+        background: #081820;
+    }
+    .vista-guiada.guia-animada .atmosphere {
+        opacity: .65;
+    }
+    .vista-guiada.guia-animada .scene-label {
+        z-index: 5;
+        top: 24px;
+        left: 5vw;
+        right: 5vw;
+        color: #d0e6ea;
+        text-shadow: 0 1px 5px #000;
+    }
+    .vista-guiada.guia-animada .artifact {
+        position: absolute;
+        overflow: hidden;
+        left: var(--ax);
+        top: var(--ay);
+        width: var(--aw);
+        height: var(--ah);
+        margin: 0;
+        opacity: var(--image-alpha,1);
+        transform: translate(-50%,-50%);
+        z-index: 1;
+        box-shadow: 0 15px 70px #0005;
+    }
+    .vista-guiada.guia-animada .artifact img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        display: block;
+        border: 0;
+        transform: scale(var(--zoom,1));
+        transform-origin: var(--origin,50% 50%);
+        max-width: none;
+    }
+    .vista-guiada.guia-animada .story {
+        position: absolute;
+        z-index: 3;
+        left: var(--tx);
+        top: var(--ty);
+        width: var(--tw);
+        opacity: var(--text,0);
+        transform: translate(0,-50%);
+        color: var(--ink);
+    }
+    .vista-guiada.guia-animada .story h3 {
+        font-size: clamp(32px,3.8vw,60px);
+        letter-spacing: -.055em;
+        line-height: 1.04;
+        margin-bottom: 20px;
+    }
+    .vista-guiada.guia-animada .story p:not(.eyebrow) {
+        font-size: clamp(15px,1.17vw,19px);
+        line-height: 1.5;
+        margin: 0 0 15px;
+        color: #c5d9de;
+    }
+    .vista-guiada.guia-animada .part-1,.vista-guiada.guia-animada .part-2 {
+        opacity: var(--p1,0);
+        transform: translateY(calc(18px * (1 - var(--p1,0))));
+    }
+    .vista-guiada.guia-animada .part-2 {
+        opacity: var(--p2,0);
+        transform: translateY(calc(18px * (1 - var(--p2,0))));
+    }
+    /* P-18: detall inicial i reenquadrament. */
+    .vista-guiada.guia-animada [data-motion=macro] .artifact {
+        background: #0b2028;
+    }
+    .vista-guiada.guia-animada [data-motion=macro] .artifact img {
+        object-fit: cover;
+    }
+    /* Llauna: desplaçament lateral del detall, la fotografia i el text. */
+    .vista-guiada.guia-animada [data-motion=horizontal] .stage {
+        background: #152a32;
+    }
+    .vista-guiada.guia-animada [data-motion=horizontal] .detail {
+        display: block;
+        position: absolute;
+        left: var(--dx);
+        top: 50%;
+        width: 43vw;
+        height: 57%;
+        transform: translate(-50%,-50%);
+        overflow: hidden;
+        opacity: var(--detail-alpha,1);
+        border: 1px solid #6d9099;
+    }
+    .vista-guiada.guia-animada [data-motion=horizontal] .detail img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transform: scale(2.4);
+        transform-origin: 50% 45%;
+    }
+    .vista-guiada.guia-animada [data-motion=horizontal] .artifact {
+        box-shadow: none;
+        background: #0c1a21;
+    }
+    .vista-guiada.guia-animada [data-motion=horizontal] .story {
+        border-left: 1px solid #729ba3;
+        padding-left: 2vw;
+    }
+    /* Patinet: revelació de la fotografia i desplegament del text. */
+    .vista-guiada.guia-animada [data-motion=wipe] .stage {
+        background: #050e14;
+    }
+    .vista-guiada.guia-animada [data-motion=wipe] .artifact {
+        box-shadow: none;
+        clip-path: inset(0 var(--wipe,0%) 0 0);
+    }
+    .vista-guiada.guia-animada [data-motion=wipe] .artifact img {
+        object-fit: cover;
+    }
+    .vista-guiada.guia-animada [data-motion=wipe] .story {
+        padding: clamp(16px,2.4vw,36px);
+        background: #102730f5;
+        border-top: 3px solid #8bdee3;
+        box-shadow: 0 0 55px #0006;
+    }
+    .vista-guiada.guia-animada [data-motion=wipe] .story h3 {
+        font-size: clamp(28px,3.15vw,49px);
+    }
+    /* Bicicleta: recomposició dels fragments sobre el text. */
+    .vista-guiada.guia-animada [data-motion=split] .stage {
+        background: #142c34;
+    }
+    .vista-guiada.guia-animada [data-motion=split] .artifact {
+        overflow: visible;
+        box-shadow: none;
+    }
+    .vista-guiada.guia-animada [data-motion=split] .artifact img {
+        object-fit: contain;
+        clip-path: inset(0 50% 0 0);
+        transform: translateX(var(--gap,0px));
+        background: transparent;
+    }
+    .vista-guiada.guia-animada [data-motion=split] .artifact .fragment {
+        position: absolute;
+        inset: 0;
+        display: block;
+        clip-path: inset(0 0 0 50%);
+        transform: translateX(calc(-1 * var(--gap,0px)));
+    }
+    .vista-guiada.guia-animada [data-motion=split] .story {
+        display: grid;
+        grid-template-columns: .88fr 1fr 1fr;
+        gap: 1.6vw;
+        align-items: start;
         transform: none;
-        transition: none;
+        top: var(--ty);
+        border-top: 1px solid #628791;
+        padding-top: 12px;
+    }
+    .vista-guiada.guia-animada [data-motion=split] .story .eyebrow {
+        grid-column: 1;
+        grid-row: 1;
+        margin: 0;
+        display: none;
+    }
+    .vista-guiada.guia-animada [data-motion=split] .story h3 {
+        grid-column: 1;
+        font-size: clamp(25px,2.7vw,43px);
+        margin: 0;
+    }
+    .vista-guiada.guia-animada [data-motion=split] .part {
+        margin: 0!important;
+    }
+    /* Reflexió: transició del motiu tipogràfic a la lectura. */
+    .vista-guiada.guia-animada [data-motion=type] .stage {
+        background: #c9e2e0;
+        color: #102730;
+    }
+    .vista-guiada.guia-animada [data-motion=type] .atmosphere {
+        display: none;
+    }
+    .vista-guiada.guia-animada [data-motion=type] .scene-label {
+        color: #244850;
+        text-shadow: none;
+    }
+    .vista-guiada.guia-animada .type-motif {
+        display: block;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%) scale(var(--ts,1));
+        font: 800 21vw/.85 system-ui,sans-serif;
+        letter-spacing: -.1em;
+        color: #183f48;
+        opacity: var(--motif,0);
+        white-space: nowrap;
+        pointer-events: none;
+    }
+    .vista-guiada.guia-animada .reflection-inner {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%,-50%);
+        width: 85vw;
+        grid-template-columns: .85fr 1.15fr;
+        gap: 5vw;
+        opacity: var(--text,0);
+    }
+    .vista-guiada.guia-animada .reflection-heading h3 {
+        font-size: clamp(38px,5.3vw,82px);
+        color: #102730;
+    }
+    .vista-guiada.guia-animada .reflection-heading .eyebrow {
+        color: #275761;
+    }
+    .vista-guiada.guia-animada .reflection-copy {
+        border-color: #628791;
+    }
+    .vista-guiada.guia-animada .reflection-copy p {
+        font-size: clamp(15px,1.24vw,20px);
+        line-height: 1.55;
+        color: #18343b;
+    }
+    .vista-guiada.guia-animada .reflection-copy p:last-child {
+        color: #102730;
+        font-weight: 600;
+    }
+    .vista-guiada.guia-animada .r1 {
+        opacity: var(--p1,0);
+    }
+    .vista-guiada.guia-animada .r2 {
+        opacity: var(--p2,0);
+    }
+    .vista-guiada.guia-animada .r3 {
+        opacity: var(--p3,0);
+    }
+    .vista-guiada.guia-animada .sequence-rail {
+        display: flex;
+        position: absolute;
+        z-index: 20;
+        bottom: 15px;
+        left: 5vw;
+        right: 5vw;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        font: 11px ui-monospace,monospace;
+        color: #e5f4f4;
+        letter-spacing: .08em;
+        background: #081820e8;
+        padding: 11px 15px;
+        border: 1px solid #37555c;
+    }
+    .vista-guiada .rail-dots {
+        display: flex;
+        gap: 7px;
+        flex: 1;
+        max-width: 280px;
+    }
+    .vista-guiada .rail-dots i {
+        height: 2px;
+        background: #34525b;
+        flex: 1;
+        position: relative;
+    }
+    .vista-guiada .rail-dots i::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        transform: scaleX(var(--fill,0));
+        transform-origin: left;
+    }
+    .vista-guiada .rail-caption {
+        text-align: right;
+    }
+}
+
+/* Tancament del recorregut: la pregunta final manté el protagonisme. */
+.vista-guiada .conclusion .stage {
+    display: grid;
+    grid-template-columns: 1fr;
+    background: #0b2028;
+}
+.vista-guiada .conclusion-inner {
+    width: min(100%, 850px);
+    margin: auto;
+    text-align: center;
+}
+.vista-guiada .conclusion-inner h3 {
+    font-size: clamp(32px, 4.5vw, 66px);
+}
+.vista-guiada .conclusion-text {
+    color: var(--muted);
+    font-size: clamp(15px, 1.3vw, 19px);
+    margin: 0 0 1.2em;
+}
+.vista-guiada .conclusion-text:last-child {
+    margin-bottom: 0;
+}
+.vista-guiada .conclusion-text strong {
+    display: block;
+    margin-top: .8em;
+    color: var(--ink);
+    font-size: clamp(20px, 2.4vw, 36px);
+    font-weight: 500;
+    line-height: 1.3;
+    text-wrap: balance;
+}
+@media (min-width: 1050px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    .vista-guiada.guia-animada [data-motion=anatomia] .artifact img {
+        object-fit: cover;
+    }
+    .vista-guiada.guia-animada [data-motion=anella] .stage {
+        background: radial-gradient(ellipse at 68% 50%, #19343d, #081820 65%);
+    }
+    .vista-guiada.guia-animada [data-motion=solitud] .atmosphere {
+        background: radial-gradient(ellipse at 25% 51%, #18343e, transparent 48%);
+    }
+    .vista-guiada.guia-animada .conclusion-inner {
+        position: absolute;
+        top: 49%;
+        left: 50%;
+        width: min(76vw, 850px);
+        transform: translate(-50%, -50%);
+        opacity: var(--text, 0);
+    }
+}
+
+/* Elements compartits del recorregut guiat. */
+.vista-guiada .guia-intro .benvinguda-any {
+    transform: translateY(var(--intro-y, 0px));
+}
+
+.vista-guiada .progress {
+    position: fixed;
+    z-index: 11;
+    top: calc(var(--header) - 2px);
+    width: 100%;
+    height: 2px;
+    pointer-events: none;
+}
+
+.vista-guiada .progress span {
+    display: block;
+    height: 100%;
+    background: var(--color-hover);
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.vista-guiada .scene h3 {
+    font-weight: 500;
+    font-size: clamp(30px, 3.7vw, 57px);
+    line-height: 1.06;
+    letter-spacing: -0.035em;
+    margin: 0 0 24px;
+    text-wrap: balance;
+}
+
+.vista-guiada .eyebrow {
+    color: var(--color-hover);
+    font: 600 12px/1.5 var(--font-tecnica);
+    letter-spacing: 0.13em;
+    margin: 0 0 18px;
+}
+
+.vista-guiada .consulta-fitxa {
+    justify-self: start;
+    align-self: start;
+    padding: 10px 15px;
+    border: 1px solid var(--color-control-vora);
+    border-radius: 0;
+    color: var(--color-arxiu-text);
+    background: #142F3A;
+    font: 600 13px/1.2 var(--font-general);
+    cursor: pointer;
+}
+
+.vista-guiada .consulta-fitxa:hover:not(:disabled) {
+    background: var(--color-boto-principal-fons);
+    color: var(--color-boto-principal-text);
+}
+
+.vista-guiada .consulta-fitxa:focus-visible,
+.vista-guiada .sequence:focus-visible {
+    outline: 2px dashed var(--color-focus-capcalera);
+    outline-offset: -3px;
+}
+
+@media (min-width: 1050px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    .vista-guiada.guia-animada .scene .consulta-fitxa {
+        position: absolute;
+        top: 50px;
+        right: 5vw;
+        z-index: 8;
+        opacity: var(--consulta, 0);
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    .vista-guiada.guia-animada .scene .consulta-fitxa:not(:disabled) {
+        visibility: visible;
+        pointer-events: auto;
+    }
+
+    .vista-guiada.guia-animada [data-motion=split] .story p:not(.eyebrow) {
+        font-size: clamp(14px, 1.08vw, 18px);
+        line-height: 1.4;
     }
 }
 
 /* =========================================================
-   6. FINESTRA MODAL DE PRESENTACIÓ
-   ========================================================= */
-
-/* Contenidor principal de la finestra */
-.modal-presentacio {
-    width: 90%;
-    max-width: 580px;
-    max-height: 90vh;
-    padding: 2.5rem;
-    border: 2px solid var(--color-modal-vora);
-    border-radius: 1.25rem;
-    background-color: var(--color-modal-fons);
-    position: fixed;
-    overflow-y: auto;
-    color: var(--color-text);
-}
-
-/* Contingut textual */
-.presentacio-text h2 {
-    margin-top: 0;
-    font-family: var(--font-editorial);
-    font-size: 2.25rem;
-}
-
-.presentacio-text p {
-    margin-bottom: 1rem;
-}
-
-/* Botó de tancament */
-.modal-tancar {
-    position: absolute;
-    top: 0.75rem;
-    right: 1rem;
-    border: none;
-    background: none;
-    font-size: 2.5rem;
-    cursor: pointer;
-    color: var(--color-text);
-}
-
-/* Botó principal: Explora l'exposició */
-.presentacio-explorar {
-    width: 100%;
-    padding: 0.8rem 1rem;
-    margin-top: 1rem;
-    border: none;
-    background-color: var(--color-boto-principal-fons);
-    color: var(--color-boto-principal-text);
-    font-family: var(--font-editorial);
-    font-size: 1.4rem;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.presentacio-explorar:hover {
-    background-color: var(--color-boto-principal-hover);
-}
-
-/* =========================================================
-   7. FINESTRA MODAL DE FITXA INDIVIDUAL
+   6. FITXES ARQUEOLÒGIQUES A PANTALLA COMPLETA
    ========================================================= */
 
 .modal-fitxa {
-    --columnes-fitxa: minmax(0, 1.2fr) minmax(0, 1fr);
-    --separacio-columnes-fitxa: 2rem;
-
-    width: min(1100px, calc(100vw - 2rem));
-    height: min(720px, calc(100dvh - 2rem));
+    --columnes-fitxa: minmax(0, 62fr) minmax(0, 38fr);
+    position: fixed;
+    inset: 0;
+    margin: 0;
+    width: 100vw;
+    height: 100dvh;
     max-width: none;
     max-height: none;
-
-    padding: 1.5rem 2rem;
-    border: 2px solid var(--color-modal-vora);
-    border-radius: 1rem;
-    background-color: var(--color-modal-fons);
-    overflow: hidden;
+    padding: 0;
+    border: 0;
+    background: var(--color-modal-fons);
     color: var(--color-text);
+    font: 400 16px/1.6 var(--font-general);
+    overflow: hidden;
 }
 
-/* Estructura vertical de la finestra */
 .modal-fitxa[open] {
     display: grid;
     grid-template-rows: auto minmax(0, 1fr) auto;
-    gap: 1.5rem;
 }
 
-/* Capçalera de la fitxa */
+.modal-fitxa::backdrop {
+    background-color: var(--color-backdrop);
+}
 
-/* Mateixes proporcions que les columnes d'imatge i text.
-   Així el codi d'inventari queda centrat sobre la fotografia. */
+/* Capçalera institucional sense pestanyes de navegació. */
 .fitxa-capcalera {
-    display: grid;
-    grid-template-columns: var(--columnes-fitxa);
-    align-items: start;
-    gap: var(--separacio-columnes-fitxa);
+    position: static;
+    min-height: 0;
 }
 
-.fitxa-capcalera h2 {
-    margin: 0;
-    font-family: var(--font-editorial);
-    font-size: 2rem;
-    justify-self: center;
-    text-align: center;
-    transform: translateY(3.5rem); /* Aproxima el codi a la imatge. */
+.fitxa-capcalera .arxiu-marca-fila {
+    border-bottom: 0;
 }
 
-.fitxa-tancar {
-    justify-self: end;
-    border: none;
-    background: none;
-    font-size: 2.5rem;
-    line-height: 1;
+.modal-fitxa button {
+    font: 600 13px/1.2 var(--font-general);
+    color: var(--color-arxiu-text);
+    background: #142F3A;
+    border: 1px solid var(--color-control-vora);
+    border-radius: 0;
+    padding: 10px 15px;
     cursor: pointer;
-    color: var(--color-text);
 }
 
-/* Contingut principal */
+.modal-fitxa button:hover:not(:disabled) {
+    background: var(--color-boto-principal-fons);
+    color: var(--color-boto-principal-text);
+}
+
+.modal-fitxa button:disabled {
+    opacity: 0.35;
+    cursor: default;
+}
+
+.modal-fitxa .fitxa-tancar {
+    justify-self: end;
+    font-size: 26px;
+    padding: 3px 13px;
+    line-height: 1.2;
+}
+
+.modal-fitxa :focus-visible {
+    outline: 2px dashed var(--color-focus-capcalera);
+    outline-offset: 3px;
+}
+
+/* Contingut: fotografia fixa i lectura independent del text. */
 .fitxa-contingut {
     display: grid;
     grid-template-columns: var(--columnes-fitxa);
-    gap: var(--separacio-columnes-fitxa);
     min-height: 0;
     overflow: hidden;
 }
 
-/* Columna de la imatge */
 .fitxa-imatge {
-    display: grid;
-    place-items: center;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     min-height: 0;
-    overflow: hidden;
+    min-width: 0;
+    margin: 0;
+    padding: clamp(20px, 4vw, 70px);
+    border-right: 1px solid var(--color-linia);
+    background: radial-gradient(ellipse, #264550, var(--color-fons) 75%);
 }
 
 .fitxa-imatge img {
     display: block;
     width: 100%;
-    height: 100%;
+    min-height: 0;
+    max-height: calc(100% - 34px);
     object-fit: contain;
 }
 
-/* No mostrem cap imatge mentre el JSON s'està carregant. */
 .fitxa-imatge img[hidden] {
     display: none;
 }
 
-/* Columna d'informació */
+.fitxa-imatge figcaption {
+    color: var(--color-inactiu);
+    font: 10px/1.5 var(--font-tecnica);
+    letter-spacing: 0.12em;
+    border-top: 1px solid var(--color-linia);
+    padding-top: 9px;
+    margin-top: 8px;
+}
+
 .fitxa-informacio {
     min-height: 0;
-    overflow-y: auto;
-    padding-right: 0.5rem;
+    min-width: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: clamp(20px, 2.4vw, 40px);
 }
 
-.fitxa-informacio h3 {
-    margin: 1.5rem 0 0.5rem;
-    font-family: var(--font-editorial);
+.fitxa-informacio:focus-visible,
+.fitxa-contingut:focus-visible {
+    outline-offset: -3px;
 }
 
-.fitxa-informacio p {
-    margin: 0 0 1rem;
+.fitxa-inventari {
+    margin: 0 0 18px;
+    font: 650 clamp(25px, 3vw, 42px)/1.1 var(--font-general);
+    letter-spacing: -0.04em;
 }
 
-/* Navegació entre peces */
-.fitxa-navegacio {
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-    gap: 1rem;
-
-    padding-top: 1rem;
+.fitxa-informacio section {
+    padding: 12px 0 24px;
     border-top: 1px solid var(--color-linia);
 }
 
-.fitxa-navegacio button {
-    padding: 0;
-    border: none;
-    background: none;
-    color: var(--color-enllac);
-    font: inherit;
-    cursor: pointer;
+.fitxa-numero {
+    font: 600 12px/1.2 var(--font-tecnica);
+    color: var(--color-hover);
+}
+
+.fitxa-informacio h3 {
+    font: 600 clamp(20px, 2vw, 28px)/1.16 var(--font-general);
+    letter-spacing: -0.03em;
+    margin: 8px 0 12px;
+}
+
+.fitxa-informacio p {
+    margin: 0;
+    color: var(--color-reflexio-paragraf);
+    line-height: 1.65;
+}
+
+.fitxa-navegacio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: 12px;
+    padding: 12px 28px;
+    border-top: 1px solid var(--color-linia);
+    background: var(--color-capcalera);
 }
 
 #fitxa-anterior {
     justify-self: start;
 }
 
-#fitxa-indicador {
-    justify-self: center;
-}
-
 #fitxa-seguent {
     justify-self: end;
 }
 
-.fitxa-navegacio button:disabled {
+#fitxa-indicador {
+    font: 12px/1.2 var(--font-tecnica);
     color: var(--color-inactiu);
-    cursor: default;
 }
 
-/* Reserva l'espai de la barra de desplaçament vertical */
-html:has(body[data-vista="guiada"]) {
+/* Evitem canvis d'amplada i desplaçaments del fons durant la consulta. */
+html {
     scrollbar-gutter: stable;
 }
 
-/* Bloqueja el desplaçament de la visita guiada
-   mentre hi ha una finestra modal oberta. */
-html:has(body[data-vista="guiada"] #modal-fitxa[open]),
-html:has(body[data-vista="guiada"] #modal-presentacio[open]) {
+html:has(#modal-fitxa[open]) {
+    scrollbar-gutter: auto;
     overflow: hidden;
+    overscroll-behavior: none;
+}
+
+/* Conservem l'amplada del fons sense reservar una franja al diàleg. */
+body:has(#modal-fitxa[open]) {
+    padding-right: var(--espai-barra-modal, 0px);
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+@media (max-width: 850px) {
+    .fitxa-capcalera .arxiu-marca-fila {
+        grid-template-columns: 48px minmax(0, 1fr) 44px;
+    }
+
+    .modal-fitxa .fitxa-tancar {
+        padding-inline: 8px;
+    }
+}
+
+/* En pantalles petites, la fotografia i el text comparteixen un únic scroll. */
+@media (max-width: 700px) {
+    .fitxa-contingut {
+        display: block;
+        overflow: auto;
+        overscroll-behavior: contain;
+        padding: 16px;
+    }
+
+    .fitxa-imatge {
+        padding: 0;
+        border: 0;
+    }
+
+    .fitxa-imatge img {
+        max-height: 35dvh;
+    }
+
+    .fitxa-informacio {
+        padding: 20px 0 0;
+        overflow: visible;
+    }
+
+    .fitxa-navegacio {
+        padding: 8px;
+        gap: 5px;
+    }
+
+    .fitxa-navegacio button {
+        padding: 8px;
+        font-size: 11px;
+    }
 }
 
 /* =========================================================
-   8. ESTATS COMPARTITS
-   ========================================================= */
-
-/* Indicadors de focus compartits */
-nav a:focus-visible,
-.boto-sobre:focus-visible,
-.guia-enllac-fitxa:focus-visible,
-.modal-tancar:focus-visible,
-.presentacio-explorar:focus-visible,
-.fitxa-tancar:focus-visible,
-.fitxa-navegacio button:focus-visible {
-    outline: 2px solid var(--color-focus);
-    outline-offset: 4px;
-}
-
-/* Estat hover dels enllaços i controls textuals */
-nav a:hover,
-.boto-sobre:hover:not(:disabled),
-.guia-enllac-fitxa:hover,
-.modal-tancar:hover,
-.fitxa-tancar:hover,
-.fitxa-navegacio button:hover:not(:disabled) {
-    color: var(--color-hover);
-}
-
-/* Atenuació del contingut posterior a les modals */
-.modal-presentacio::backdrop,
-.modal-fitxa::backdrop {
-    background-color: var(--color-backdrop);
-}
-
-/* =========================================================
-   9. MEDIA QUERIES
+   7. MEDIA QUERIES
    ========================================================= */
 
 @media (max-width: 1100px) {
@@ -829,142 +1618,164 @@ nav a:hover,
 
 }
 
-@media (max-width: 700px) {
+/* La marca es compacta, però la identificació institucional continua accessible. */
+@media (max-width: 850px) {
+    .arxiu-explora { display: none; }
 
-    /* Capçalera més compacta en pantalles estretes. */
-    header {
-        --marge-lateral-pagina: 1rem;
+    .arxiu-marca-fila {
+        grid-template-columns: 48px minmax(0, 1fr);
+        gap: 10px;
     }
 
-    header h1 {
-        font-size: 1.5rem;
-        padding: 0.75rem 0;
+    .arxiu-marca {
+        padding-right: 5px;
     }
 
-    header nav {
-        flex-wrap: wrap;
-        column-gap: 1rem;
-        row-gap: 0;
-    }
-
-    .menu-vistes {
-        gap: 1rem;
-    }
-
-    .menu-vistes a,
-    .boto-sobre {
-        padding: 0.6rem 0;
-    }
-
-    /* Els controls es mantenen agrupats i centrats. */
-    .controls-exploracio {
-        justify-content: center;
-    }
-
-
-    /* Adaptació de la modal de presentació */
-    .modal-presentacio {
-        padding: 2.5rem 1.25rem 1.25rem;
-    }
-
-    .presentacio-text h2 {
-        font-size: 1.75rem;
-    }
-
-    /* Adaptació de la fitxa individual */
-    .modal-fitxa {
-        padding: 1rem;
-    }
-
-    .modal-fitxa[open] {
-        gap: 1rem;
-    }
-
-    /* En pantalles estretes, la imatge ocupa tota l'amplada. */
-    .fitxa-capcalera {
-        display: flex;
-        justify-content: center;
-        position: relative;
-        min-height: 2.5rem;
-    }
-
-    .fitxa-capcalera h2 {
-        font-size: 1.5rem;
-        transform: translateY(0.5rem);
-    }
-
-    .fitxa-tancar {
+    .arxiu-marca span {
         position: absolute;
-        top: 0;
-        right: 0;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
     }
 
-    .fitxa-contingut {
-        grid-template-columns: 1fr;
-        grid-template-rows: minmax(100px, 35%) minmax(0, 1fr);
-        gap: 1rem;
+    .arxiu-trama {
+        display: none;
     }
 
-    .fitxa-navegacio {
-        gap: 0.5rem;
-        font-size: 0.85rem;
-    }
-
-    /* Vista guiada */
-    .vista-guiada {
-        padding: 2rem 0 3rem;
-    }
-
-    .guia-introduccio {
-        padding-bottom: 2rem;
-        margin-bottom: 2rem;
-    }
-
-    .guia-peca {
-        grid-template-columns: 1fr;
-        gap: 1.5rem;
-    }
-
-    .guia-introduccio h2 {
-        font-size: 2rem;
-    }
-
-    /* Blocs de reflexió */
-    .guia-reflexio {
-        padding: 1.5rem;
-        margin-bottom: 3rem;
-    }
-
-    /* Peces amb composició invertida */
-    .guia-peca-invertida {
-        grid-template-columns: 1fr;
-    }
-
-    .guia-peca-invertida .guia-peca-imatge {
-        grid-column: 1;
-        grid-row: 1;
-    }
-
-    .guia-peca-invertida .guia-peca-text {
-        grid-column: 1;
-        grid-row: 2;
+    .arxiu-nom {
+        font-size: clamp(15px, 3vw, 23px);
     }
 }
 
-/* En pantalles petites o baixes, permetem el desplaçament vertical
-   de la pàgina per conservar una superfície útil del collage. */
-@media (max-width: 700px), (max-width: 1100px) and (max-height: 500px) {
-    body[data-vista="lliure"] .contenidor-pagina {
-        height: auto;
-        min-height: 100dvh;
+@media (max-width: 500px) {
+    .arxiu-capcalera {
+        padding-inline: 10px;
     }
 
-    body[data-vista="lliure"] header {
-        position: static;
+    .arxiu-pestanyes a {
+        min-width: 0;
+        padding: 9px 15px 10px 8px;
+        font-size: 11px;
+    }
+
+    .arxiu-sobre {
+        gap: 4px;
+        font-size: 11px;
+    }
+
+    .arxiu-info {
+        width: 17px;
+        height: 17px;
+    }
+
+    .arxiu-linia {
+        margin-right: 2px;
+    }
+
+    .arxiu-rubrica {
+        font-size: 9px;
+        letter-spacing: 0.1em;
+    }
+}
+
+@media (max-width: 700px) {
+    /* La capçalera continua fixa a dalt, també durant l'exploració. */
+    .controls-exploracio {
+        justify-content: center;
+    }
+}
+
+/* En pantalles petites o baixes, reservem una superfície útil del visor.
+   L'alçada de l'escena ja descompta l'alçada real de la capçalera. */
+@media (max-width: 700px), (max-width: 1100px) and (max-height: 500px) {
+    .vista-lliure {
+        grid-template-rows: minmax(12rem, 1fr) auto auto;
+    }
+}
+
+/* Escala tipogràfica de la introducció en pantalles baixes. */
+@media (min-width: 701px) and (min-height: 621px) and (max-height: 820px) {
+    :root {
+        --espai-intro: clamp(16px, 4vh, 36px);
+        --mida-titol-intro: clamp(32px, min(6.6vw, 10vh), 104px);
+        --mida-text-intro: clamp(15px, min(1.3vw, 2.4vh), 20px);
+    }
+}
+
+@media (max-width: 700px), (max-height: 620px) {
+    :root {
+        --mida-titol-intro: clamp(32px, 5.7vw, 72px);
+        --espai-intro: 32px;
+    }
+
+    .benvinguda { padding: var(--espai-intro) 7vw 45px; }
+    .entrada-marge { display: none; }
+}
+
+/* Retícula vertical de 9 x 15 cel·les per a pantalles estretes en retrat.
+   Els noms de les classes identifiquen les posicions del mosaic original;
+   les dimensions de cada posició poden variar segons l'orientació.
+   Conservem l'ordre de lectura i el mateix mecanisme de reordenació. */
+@media (max-width: 700px) and (orientation: portrait) {
+    .collage-llenc {
+        width: 960px;
+        height: 1200px;
+        grid-template-columns: repeat(9, minmax(0, 1fr));
+        grid-template-rows: repeat(15, minmax(0, 1fr));
+    }
+
+    .mosaic-petit-01 { grid-area: 1 / 1 / span 2 / span 2; }
+    .mosaic-petit-02 { grid-area: 1 / 3 / span 3 / span 3; }
+    .mosaic-petit-03 { grid-area: 1 / 6 / span 2 / span 2; }
+    .mosaic-gran-01 { grid-area: 1 / 8 / span 2 / span 2; }
+    .mosaic-petit-04 { grid-area: 3 / 1 / span 2 / span 2; }
+    .mosaic-petit-05 { grid-area: 3 / 6 / span 2 / span 2; }
+    .mosaic-petit-06 { grid-area: 3 / 8 / span 2 / span 2; }
+    .mosaic-gran-02 { grid-area: 4 / 3 / span 3 / span 3; }
+    .mosaic-gran-03 { grid-area: 5 / 1 / span 2 / span 2; }
+    .mosaic-petit-07 { grid-area: 5 / 6 / span 2 / span 2; }
+    .mosaic-petit-08 { grid-area: 5 / 8 / span 2 / span 2; }
+    .mosaic-petit-09 { grid-area: 7 / 1 / span 3 / span 3; }
+    .mosaic-gran-04 { grid-area: 7 / 4 / span 3 / span 3; }
+    .mosaic-gran-05 { grid-area: 7 / 7 / span 3 / span 3; }
+    .mosaic-gran-06 { grid-area: 10 / 1 / span 2 / span 2; }
+    .mosaic-petit-10 { grid-area: 10 / 3 / span 2 / span 2; }
+    .mosaic-petit-11 { grid-area: 10 / 5 / span 3 / span 3; }
+    .mosaic-petit-12 { grid-area: 10 / 8 / span 2 / span 2; }
+    .mosaic-gran-07 { grid-area: 12 / 1 / span 2 / span 2; }
+    .mosaic-petit-13 { grid-area: 12 / 3 / span 2 / span 2; }
+    .mosaic-petit-14 { grid-area: 12 / 8 / span 2 / span 2; }
+    .mosaic-petit-15 { grid-area: 13 / 5 / span 3 / span 3; }
+    .mosaic-petit-16 { grid-area: 14 / 1 / span 2 / span 2; }
+    .mosaic-petit-17 { grid-area: 14 / 3 / span 2 / span 2; }
+    .mosaic-petit-18 { grid-area: 14 / 8 / span 2 / span 2; }
+}
+
+/* En mòbils en paisatge, mantenim el menú i els controls accessibles
+   sense exigir un desplaçament de la pàgina dins del visor tàctil. */
+@media (max-width: 1100px) and (max-height: 500px) and (orientation: landscape) {
+    .recorregut-lliure {
+        --alcada-escenari: max(180px, calc(100dvh - var(--capcalera-real, var(--alcada-capcalera))));
     }
 
     .vista-lliure {
-        grid-template-rows: minmax(12rem, 1fr) auto auto;
-        min-height: auto;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: minmax(0, 1fr) auto;
+    }
+
+    .instruccions-exploracio {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 0.4rem 0 0.4rem 1rem;
+        font-size: 0.75rem;
+    }
+
+    .controls-exploracio {
+        grid-column: 2;
+        grid-row: 2;
+        padding: 0.4rem 1rem;
     }
 }

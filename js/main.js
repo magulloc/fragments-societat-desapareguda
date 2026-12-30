@@ -1,10 +1,12 @@
-import { inicialitzarPresentacio } from "./presentacio.js";
+import { inicialitzarEntrada } from "./entrada.js";
 import { inicialitzarCollage } from "./collage.js";
+import { inicialitzarOrdre } from "./ordre.js";
 import { inicialitzarFitxes } from "./fitxes.js";
-import { inicialitzarAnimacions } from "./animacions.js";
+import { inicialitzarVistaGuiada } from "./vista-guiada.js";
 
 // Inicialització de les funcionalitats de l'exposició.
-inicialitzarPresentacio();
+inicialitzarEntrada();
 inicialitzarCollage();
+inicialitzarOrdre();
 inicialitzarFitxes();
-inicialitzarAnimacions();
+inicialitzarVistaGuiada();

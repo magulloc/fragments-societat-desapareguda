@@ -21,9 +21,35 @@ export function inicialitzarFitxes() {
     const botoTancarFitxa = document.querySelector("#tancar-fitxa");
     const contingutText = document.querySelector(".fitxa-informacio");
 
+    const contingutFitxa = modalFitxa.querySelector(".fitxa-contingut");
+    if (!fitxaTitol || !fitxaImatge || !fitxaDescripcio || !fitxaHipotesi ||
+        !botoAnterior || !botoSeguent || !indicador || !botoTancarFitxa ||
+        !contingutText || !contingutFitxa) return;
+
+    const pantallaEstreta = matchMedia("(max-width: 700px)");
+    let activadorOriginal = null;
+    let posicioOriginal = null;
     let indexActual = 0;
     let peticioActual = 0;
 
+    // Només la regió que es desplaça ha d'entrar al recorregut del teclat.
+    function ajustarFocusLectura() {
+        if (pantallaEstreta.matches) {
+            contingutFitxa.tabIndex = 0;
+            contingutText.removeAttribute("tabindex");
+        } else {
+            contingutFitxa.removeAttribute("tabindex");
+            contingutText.tabIndex = 0;
+        }
+    }
+
+    pantallaEstreta.addEventListener("change", ajustarFocusLectura);
+    ajustarFocusLectura();
+
+    function restablirLectura() {
+        contingutText.scrollTop = 0;
+        contingutFitxa.scrollTop = 0;
+    }
 
     /**
      * Prepara el contingut de la fitxa abans de carregar les dades.
@@ -36,7 +62,7 @@ export function inicialitzarFitxes() {
         fitxaImatge.alt = "";
         fitxaDescripcio.textContent = "Carregant la fitxa...";
         fitxaHipotesi.textContent = "";
-        contingutText.scrollTop = 0;
+        restablirLectura();
     }
 
     /**
@@ -60,7 +86,7 @@ export function inicialitzarFitxes() {
         fitxaImatge.hidden = false;
         fitxaDescripcio.textContent = peca.descripcio;
         fitxaHipotesi.textContent = peca.hipotesi;
-        contingutText.scrollTop = 0;
+        restablirLectura();
     }
 
     /**
@@ -82,7 +108,11 @@ export function inicialitzarFitxes() {
         actualitzarNavegacio();
 
         // Obrim la modal abans de completar la càrrega de les dades.
-        if (!modalFitxa.open) modalFitxa.showModal();
+        if (!modalFitxa.open) {
+            const espaiBarra = window.innerWidth - document.documentElement.clientWidth;
+            document.body.style.setProperty("--espai-barra-modal", `${espaiBarra}px`);
+            modalFitxa.showModal();
+        }
 
         try {
 
@@ -105,7 +135,6 @@ export function inicialitzarFitxes() {
         }
     }
 
-
     // Obertura de fitxes des del mosaic i la vista guiada.
     document.addEventListener("click", event => {
 
@@ -116,6 +145,10 @@ export function inicialitzarFitxes() {
         if (!ORDRE_FITXES.includes(codi)) return;
 
         event.preventDefault();
+        if (!modalFitxa.open) {
+            activadorOriginal = activador;
+            posicioOriginal = { x: window.scrollX, y: window.scrollY };
+        }
         mostrarFitxa(codi);
     });
 
@@ -137,6 +170,13 @@ export function inicialitzarFitxes() {
 
     modalFitxa.addEventListener("close", () => {
         peticioActual++;
+        document.body.style.removeProperty("--espai-barra-modal");
+        if (posicioOriginal) {
+            window.scrollTo({ left: posicioOriginal.x, top: posicioOriginal.y, behavior: "instant" });
+        }
+        if (activadorOriginal?.isConnected) activadorOriginal.focus({ preventScroll: true });
+        posicioOriginal = null;
+        activadorOriginal = null;
     });
 
     activarTancamentExterior(modalFitxa);

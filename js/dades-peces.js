@@ -15,7 +15,6 @@ export const ORDRE_FITXES = Object.freeze([
 // Memòria cau de les peticions de les fitxes.
 const fitxesEnMemoria = new Map();
 
-
 /**
  * Recupera i valida les dades del JSON d'una peça arqueològica.
  *
@@ -41,7 +40,6 @@ async function obtenirDadesPeca(codi) {
 
     return peca;
 }
-
 
 /**
  * Proporciona les dades d'una peça arqueològica.

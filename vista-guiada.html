@@ -17,175 +17,418 @@
         <!-- =========================================================
              CAPÇALERA I NAVEGACIÓ
              ========================================================= -->
-        <header>
-            <h1>Fragments d'una societat desapareguda</h1>
-            <nav class="navegacio-principal" aria-label="Navegació de l'exposició">
-                <ul class="menu-vistes">
+        <header class="arxiu-capcalera">
+            <div class="arxiu-marca-fila">
+                <div class="arxiu-marca">
+                    <img src="img/logotip-iac.svg" width="56" height="48" alt="">
+                    <span><strong>IAC</strong><small>Institut d’Arqueologia<br>Contemporània</small></span>
+                </div>
+                <div class="arxiu-titol">
+                    <span class="arxiu-rubrica">Exposició / Arxiu digital</span>
+                    <h1 class="arxiu-nom">Fragments d'una societat desapareguda</h1>
+                </div>
+                <div class="arxiu-trama" aria-hidden="true"></div>
+            </div>
+            <nav class="arxiu-nav" aria-label="Navegació de l'exposició">
+                <ul class="arxiu-pestanyes">
                     <li><a href="index.html">Vista lliure</a></li>
                     <li><a href="vista-guiada.html" aria-current="page">Vista guiada</a></li>
                 </ul>
-                <button type="button" class="boto-sobre" id="obrir-presentacio"><span class="icona-info" aria-hidden="true">i</span> Sobre l'exposició</button>
+                <div class="arxiu-linia" aria-hidden="true"></div>
+                <button type="button" class="arxiu-sobre" id="obrir-presentacio" aria-controls="presentacio-guiada" aria-expanded="false"><span class="arxiu-info" aria-hidden="true">i</span> Sobre l'exposició</button>
             </nav>
         </header>
+
+        <!-- Presentació general: es mostra sense abandonar el recorregut guiat. -->
+        <div class="presentacio-guiada" id="presentacio-guiada" hidden>
+            <div class="presentacio-recorregut">
+                <section class="benvinguda" id="benvinguda-guiada" aria-labelledby="titol-benvinguda-guiada">
+                    <span class="benvinguda-any" aria-hidden="true">3026</span>
+                    <div class="benvinguda-contingut">
+                        <p class="entrada-etiqueta">EXPOSICIÓ DIGITAL / ARXIU 3026</p>
+                        <h2 class="intro-titol" id="titol-benvinguda-guiada" tabindex="-1">Fragments d'una<br>societat desapareguda</h2>
+                        <div class="intro-text">
+                            <p>Aquesta exposició reuneix una selecció d'objectes del segle XXI recuperats en diversos jaciments arqueològics. El seu estudi ens permet aproximar-nos als hàbits, les creences i les formes de vida d'una societat de la qual ens separen mil anys.</p>
+                            <p>Podeu explorar lliurement les peces exposades o seguir una visita guiada que estableix relacions entre les diferents troballes i les seves possibles interpretacions.</p>
+                        </div>
+                        <button type="button" class="intro-accio" id="continuar-guia">Continua la visita guiada <span aria-hidden="true">↓</span></button>
+                        <span class="entrada-pista">O desplaça't cap avall</span>
+                    </div>
+                    <div class="entrada-marge" aria-hidden="true">25 TROBALLES <span>/</span> 7 FITXES</div>
+                </section>
+            </div>
+        </div>
 
         <!-- =========================================================
              CONTINGUT PRINCIPAL: VISTA GUIADA
              ========================================================= -->
         <main class="vista-guiada">
+            <div aria-hidden="true" class="progress">
+                <span id="progress">
+                </span>
+            </div>
             <!-- INTRODUCCIÓ -->
-            <section class="guia-introduccio">
-                <h2>La vida quotidiana al segle XXI</h2>
-                <p>Els objectes d'ús quotidià constitueixen una font d'informació especialment valuosa per a l'estudi de les societats desaparegudes. A través d'una selecció de set peces arqueològiques, aquest recorregut proposa una aproximació a les formes de vida dels habitants del segle XXI, des de les seves creences fins a les seves formes d'organització social. Les interpretacions derivades d'aquestes troballes plantegen diversos interrogants sobre els seus hàbits i sobre la manera com aquella societat concebia el progrés i el benestar.</p>
+            <section aria-labelledby="titol-guia" class="benvinguda guia-intro" id="inici">
+                <span aria-hidden="true" class="benvinguda-any">
+                    3026
+                </span>
+                <div class="benvinguda-contingut">
+                    <p class="entrada-etiqueta">
+                        VISTA GUIADA / EXPOSICIÓ
+                    </p>
+                    <h2 class="intro-titol" id="titol-guia">
+                        La vida quotidiana
+                        <br/>
+                        al segle XXI
+                    </h2>
+                    <div class="intro-text">
+                        <p>
+                            Els objectes d'ús quotidià constitueixen una font d'informació especialment valuosa per a l'estudi de les societats desaparegudes. A través d'una selecció de set peces arqueològiques, aquest recorregut proposa una aproximació a les formes de vida dels habitants del segle XXI, des de les seves creences fins a les seves formes d'organització social. Les interpretacions derivades d'aquestes troballes plantegen diversos interrogants sobre els seus hàbits i sobre la manera com aquella societat concebia el progrés i el benestar.
+                        </p>
+                    </div>
+                    <a class="intro-accio" href="#recorregut" id="comencar-recorregut">
+                        Comença el recorregut
+                        <span aria-hidden="true">
+                            ↓
+                        </span>
+                    </a>
+                </div>
             </section>
-
-            <!-- PEÇA 1: Imatge esquerra / Text dreta -->
-            <article class="guia-peca">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/P-18.webp" alt="Placa metàl·lica triangular deteriorada amb una representació antropomòrfica.">
+            <!-- RECORREGUT GUIAT: DEU ESCENES -->
+            <div aria-label="Recorregut guiat" class="sequence" id="recorregut" tabindex="-1">
+                <div class="viewport">
+                    <section aria-labelledby="title-1" class="scene piece left" data-durada="3.15" data-motion="macro" id="peca-1">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere">
+                            </div>
+                            <div aria-hidden="true" class="scene-label">
+                                <span>
+                                    01 / 07
+                                </span>
+                                <span>
+                                    INV-004
+                                </span>
+                            </div>
+                            <figure class="artifact">
+                                <img alt="Placa metàl·lica triangular deteriorada amb una representació antropomòrfica." decoding="async" height="1086" src="img/peces/P-18.webp" width="1448"/>
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">
+                                    INV-004 / TROBALLA 01
+                                </p>
+                                <h3 id="title-1">
+                                    Una figura omnipresent
+                                </h3>
+                                <p class="part part-1">
+                                    L'elevat nombre d'exemplars recuperats suggereix que els habitants de l'antiga Barcelona estaven molt familiaritzats amb aquesta figura, amb la qual probablement es trobaven diàriament.
+                                </p>
+                                <p class="part part-2">
+                                    Aquesta presència recurrent permet plantejar la hipòtesi que es tractés d'un objecte de caràcter religiós. La distribució de les troballes podria aportar algunes pistes sobre la localització d'un possible centre de culte.
+                                </p>
+                            </div>
+                            <button aria-label="Consulta la fitxa: Una figura omnipresent" class="consulta-fitxa" data-peca="INV-004" type="button">
+                                Consulta la fitxa
+                                <span aria-hidden="true">
+                                    ↗
+                                </span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="title-2" class="scene piece right" data-durada="3.2" data-motion="horizontal" id="peca-2">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere">
+                            </div>
+                            <div aria-hidden="true" class="scene-label">
+                                <span>
+                                    02 / 07
+                                </span>
+                                <span>
+                                    INV-002
+                                </span>
+                            </div>
+                            <figure class="artifact">
+                                <img alt="Recipient metàl·lic cilíndric deformat, amb motius gràfics verds sobre fons negre." decoding="async" height="1086" src="img/peces/Corroded Monster Energy Can Relic.webp" width="1448"/>
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">
+                                    INV-002 / TROBALLA 02
+                                </p>
+                                <h3 id="title-2">
+                                    A la recerca d'energia
+                                </h3>
+                                <p class="part part-1">
+                                    Entre les inscripcions conservades en aquest recipient destaca el terme «ENERGY», que constitueix una pista especialment rellevant per interpretar-ne la funció.
+                                </p>
+                                <p class="part part-2">
+                                    Es planteja la possibilitat que es tractés d'un dispositiu destinat a proporcionar reserves energètiques suplementàries a l'organisme. Tanmateix, encara es desconeix de quina manera es produïa aquesta transferència d'energia.
+                                </p>
+                            </div>
+                            <div aria-hidden="true" class="detail">
+                                <img alt="" src="img/peces/Corroded Monster Energy Can Relic.webp"/>
+                            </div>
+                            <button aria-label="Consulta la fitxa: A la recerca d'energia" class="consulta-fitxa" data-peca="INV-002" type="button">
+                                Consulta la fitxa
+                                <span aria-hidden="true">
+                                    ↗
+                                </span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="title-3" class="scene piece left" data-durada="3" data-motion="wipe" id="peca-3">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere">
+                            </div>
+                            <div aria-hidden="true" class="scene-label">
+                                <span>
+                                    03 / 07
+                                </span>
+                                <span>
+                                    INV-006
+                                </span>
+                            </div>
+                            <figure class="artifact">
+                                <img alt="Estructura metàl·lica deteriorada amb dues rodes, una plataforma horitzontal i una barra transversal elevada." decoding="async" height="1086" src="img/peces/Corroded Scooter in a Futuristic Museum.webp" width="1448"/>
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">
+                                    INV-006 / TROBALLA 03
+                                </p>
+                                <h3 id="title-3">
+                                    La mecanització dels petits desplaçaments
+                                </h3>
+                                <p class="part part-1">
+                                    Les característiques d'aquest dispositiu suggereixen que els habitants del segle XXI haurien desenvolupat sistemes de desplaçament individual destinats a reduir al mínim l'esforç físic, fins i tot en trajectes quotidians de curta distància.
+                                </p>
+                                <p class="part part-2">
+                                    Resulta especialment interessant determinar quina importància tenia per a aquesta societat la possibilitat de recórrer aquestes distàncies sense necessitat de caminar.
+                                </p>
+                            </div>
+                            <button aria-label="Consulta la fitxa: La mecanització dels petits desplaçaments" class="consulta-fitxa" data-peca="INV-006" type="button">
+                                Consulta la fitxa
+                                <span aria-hidden="true">
+                                    ↗
+                                </span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="title-4" class="scene piece right" data-durada="3.35" data-motion="split" id="peca-4">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere">
+                            </div>
+                            <div aria-hidden="true" class="scene-label">
+                                <span>
+                                    04 / 07
+                                </span>
+                                <span>
+                                    INV-001
+                                </span>
+                            </div>
+                            <figure class="artifact">
+                                <img alt="Estructura metàl·lica deteriorada amb seient, pedals i pantalla." decoding="async" height="1086" src="img/peces/Rusted Exercise Bike Museum Exhibit.webp" width="1448"/>
+                                <img alt="" class="fragment" src="img/peces/Rusted Exercise Bike Museum Exhibit.webp"/>
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">
+                                    INV-001 / TROBALLA 04
+                                </p>
+                                <h3 id="title-4">
+                                    L'esforç sense desplaçament
+                                </h3>
+                                <p class="part part-1">
+                                    Si el dispositiu anterior sembla haver estat concebut per reduir al mínim l'esforç físic durant els desplaçaments, aquesta peça presenta una particularitat ben diferent: requeria moviments repetitius de les extremitats inferiors, però la seva estructura impedia qualsevol desplaçament.
+                                </p>
+                                <p class="part part-2">
+                                    La presència de components electrònics podria aportar algunes pistes sobre la finalitat d'aquesta activitat física.
+                                </p>
+                            </div>
+                            <button aria-label="Consulta la fitxa: L'esforç sense desplaçament" class="consulta-fitxa" data-peca="INV-001" type="button">
+                                Consulta la fitxa
+                                <span aria-hidden="true">
+                                    ↗
+                                </span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="reflection-title" class="scene reflection" data-durada="3.45" data-motion="type" id="reflexio">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere">
+                            </div>
+                            <div aria-hidden="true" class="scene-label">
+                                <span>
+                                    INTERLUDI / 01
+                                </span>
+                                <span>
+                                    REFLEXIÓ
+                                </span>
+                            </div>
+                            <div class="reflection-inner">
+                                <div class="reflection-heading">
+                                    <p class="eyebrow">
+                                        REFLEXIÓ / 01
+                                    </p>
+                                    <h3 id="reflection-title">
+                                        Una complexa gestió de l'energia
+                                    </h3>
+                                </div>
+                                <div class="reflection-copy">
+                                    <p class="rpart r1">
+                                        L'estudi dels dispositius recuperats posa de manifest una relació de difícil interpretació entre les diferents formes de gestió de l'energia d'aquesta societat. Els seus habitants haurien desenvolupat mecanismes capaços de transformar l'energia elèctrica en moviment per evitar l'esforç físic i, alhora, mecanismes destinats a transformar aquest mateix esforç físic en energia elèctrica, sense produir cap desplaçament.
+                                    </p>
+                                    <p class="rpart r2">
+                                        La recuperació de dispositius aparentment destinats a proporcionar reserves energètiques suplementàries a l'organisme afegeix complexitat a aquesta interpretació.
+                                    </p>
+                                    <p class="rpart r3">
+                                        Es desconeix per què aquesta societat destinava recursos tecnològics tant a reduir l'esforç físic dels seus habitants com a generar situacions en què aquest esforç fos necessari.
+                                    </p>
+                                </div>
+                            </div>
+                            <div aria-hidden="true" class="type-motif">
+                                ENERGIA
+                            </div>
+                        </div>
+                    </section>
+                    <section aria-labelledby="title-5" class="scene piece left" data-durada="3.3" data-motion="anatomia" id="peca-5">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere"></div>
+                            <div aria-hidden="true" class="scene-label"><span>05 / 07</span><span>INV-007</span></div>
+                            <figure class="artifact">
+                                <img alt="Parell de peces de calçat deteriorades amb compartiments independents per als dits dels peus." decoding="async" height="1086" src="img/peces/Weathered Five-Toe Shoes on Display.webp" width="1448">
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">INV-007 / TROBALLA 05</p>
+                                <h3 id="title-5">Una particularitat anatòmica</h3>
+                                <p class="part part-1">Entre les diferents tipologies de calçat recuperades, destaquen alguns exemplars que presenten compartiments independents per a cadascun dels dits del peu. L'existència d'aquest tipus de calçat planteja interrogants sobre les possibles diferències anatòmiques entre els individus del segle XXI i obre noves línies d'investigació sobre l'evolució de l'espècie humana durant aquest període.</p>
+                            </div>
+                            <button aria-label="Consulta la fitxa: Una particularitat anatòmica" class="consulta-fitxa" data-peca="INV-007" type="button">
+                                Consulta la fitxa <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="title-6" class="scene piece right" data-durada="3.35" data-motion="anella" id="peca-6">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere"></div>
+                            <div aria-hidden="true" class="scene-label"><span>06 / 07</span><span>INV-003</span></div>
+                            <figure class="artifact">
+                                <img alt="Peça metàl·lica allargada i deteriorada amb dues obertures de dimensions diferents." decoding="async" height="1086" src="img/peces/Corroded Pull-Tab in Glass Display.webp" width="1448">
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">INV-003 / TROBALLA 06</p>
+                                <h3 id="title-6">Una peça d'ús generalitzat</h3>
+                                <p class="part part-1">Malgrat la seva aparent simplicitat, aquesta peça constitueix una troballa d'especial interès arqueològic. L'extraordinària quantitat d'exemplars recuperats i la seva presència en jaciments molt diversos suggereixen que hauria tingut un paper rellevant en la vida quotidiana dels habitants del segle XXI. La seva uniformitat morfològica podria ser una de les claus per interpretar-ne la funció.</p>
+                            </div>
+                            <button aria-label="Consulta la fitxa: Una peça d&#x27;ús generalitzat" class="consulta-fitxa" data-peca="INV-003" type="button">
+                                Consulta la fitxa <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="reflection-title-2" class="scene reflection" data-durada="3.6" data-motion="type" id="reflexio-2">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere"></div>
+                            <div aria-hidden="true" class="scene-label"><span>INTERLUDI / 02</span><span>REFLEXIÓ</span></div>
+                            <div class="reflection-inner">
+                                <div class="reflection-heading">
+                                    <p class="eyebrow">REFLEXIÓ / 02</p>
+                                    <h3 id="reflection-title-2">Els indicadors del benestar</h3>
+                                </div>
+                                <div class="reflection-copy">
+                                    <p class="rpart r1">La diversitat i la complexitat tècnica dels objectes recuperats suggereixen que aquesta societat havia assolit un grau considerable de desenvolupament material. Tanmateix, resulta difícil determinar fins a quin punt aquest desenvolupament es traduïa en una millora de les condicions de vida dels seus habitants.</p>
+                                    <p class="rpart r2">L'existència d'un possible sistema monetari i de dispositius destinats a reduir l'esforç físic planteja diversos interrogants sobre la distribució dels recursos i els privilegis entre la població.</p>
+                                    <p class="rpart r3">La capacitat d'acumular patrimoni i de disposar de recursos tecnològics no permet, per si sola, determinar el grau de benestar dels individus. Es desconeix fins a quin punt aspectes tan elementals de l'existència humana com el descans, el temps lliure o la possibilitat de relacionar-se amb altres individus eren accessibles al conjunt de la població.</p>
+                                </div>
+                            </div>
+                            <div aria-hidden="true" class="type-motif">BENESTAR</div>
+                        </div>
+                    </section>
+                    <section aria-labelledby="title-7" class="scene piece left" data-durada="3.45" data-motion="solitud" id="peca-7">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere"></div>
+                            <div aria-hidden="true" class="scene-label"><span>07 / 07</span><span>INV-005</span></div>
+                            <figure class="artifact">
+                                <img alt="Seient individual de fusta i metall amb un deteriorament avançat." decoding="async" height="1086" src="img/peces/Corroded Chair in a Museum Display.webp" width="1448">
+                            </figure>
+                            <div class="story">
+                                <p class="eyebrow">INV-005 / TROBALLA 07</p>
+                                <h3 id="title-7">El descans en solitud</h3>
+                                <p class="part part-1">Entre els elements de mobiliari recuperats en espais urbans de caràcter comunitari, destaca la coexistència de seients individuals i d'estructures destinades a acollir diverses persones. Aquesta diferenciació planteja interrogants sobre les formes de socialització dels habitants del segle XXI i sobre els criteris que determinaven la possibilitat de compartir un mateix espai de descans.</p>
+                            </div>
+                            <button aria-label="Consulta la fitxa: El descans en solitud" class="consulta-fitxa" data-peca="INV-005" type="button">
+                                Consulta la fitxa <span aria-hidden="true">↗</span>
+                            </button>
+                        </div>
+                    </section>
+                    <section aria-labelledby="conclusio-titol" class="scene conclusion" data-durada="3.5" data-motion="conclusio" id="conclusio">
+                        <div class="stage">
+                            <div aria-hidden="true" class="atmosphere"></div>
+                            <div aria-hidden="true" class="scene-label"><span>RECORREGUT / 07</span><span>CONCLUSIÓ</span></div>
+                            <div class="conclusion-inner">
+                                <p class="eyebrow">CONCLUSIÓ</p>
+                                <h3 id="conclusio-titol">Els objectes que ens defineixen</h3>
+                                <p class="conclusion-text part part-1">Els objectes que una societat fabrica ens parlen tant de les seves necessitats com de les seves prioritats. Les solucions que desenvolupa per reduir l'esforç físic, augmentar el benestar o facilitar la vida quotidiana poden revelar també les dificultats que ella mateixa ha generat.</p>
+                                <p class="conclusion-text part part-2">Més enllà de la seva funció original, aquests fragments ens conviden a plantejar-nos una qüestió: <strong>fins a quin punt els objectes que ens envolten reflecteixen la societat que aspirem a ser?</strong></p>
+                            </div>
+                        </div>
+                    </section>
+                    <div aria-hidden="true" class="sequence-rail">
+                        <span class="rail-label">
+                            RECORREGUT
+                        </span>
+                        <div class="rail-dots">
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                            <i></i>
+                        </div>
+                        <span class="rail-caption">
+                            Desplaça’t per continuar ↓
+                        </span>
+                    </div>
                 </div>
-                <div class="guia-peca-text">
-                    <h3>Una figura omnipresent</h3>
-                    <p>L'elevat nombre d'exemplars recuperats suggereix que els habitants de l'antiga Barcelona estaven molt familiaritzats amb aquesta figura, amb la qual probablement es trobaven diàriament. Aquesta presència recurrent permet plantejar la hipòtesi que es tractés d'un objecte de caràcter religiós. La distribució de les troballes podria aportar algunes pistes sobre la localització d'un possible centre de culte.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-004" aria-label="Consulta la fitxa: Una figura omnipresent">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- PEÇA 2: Text esquerra / Imatge dreta -->
-            <article class="guia-peca guia-peca-invertida">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/Corroded Monster Energy Can Relic.webp" alt="Recipient metàl·lic cilíndric deformat, amb motius gràfics verds sobre fons negre.">
-                </div>
-                <div class="guia-peca-text">
-                    <h3>A la recerca d'energia</h3>
-                    <p>Entre les inscripcions conservades en aquest recipient destaca el terme «ENERGY», que constitueix una pista especialment rellevant per interpretar-ne la funció. Es planteja la possibilitat que es tractés d'un dispositiu destinat a proporcionar reserves energètiques suplementàries a l'organisme. Tanmateix, encara es desconeix de quina manera es produïa aquesta transferència d'energia.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-002" aria-label="Consulta la fitxa: A la recerca d&#x27;energia">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- PEÇA 3: Imatge esquerra / Text dreta -->
-            <article class="guia-peca">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/Corroded Scooter in a Futuristic Museum.webp" alt="Estructura metàl·lica deteriorada amb dues rodes, una plataforma horitzontal i una barra transversal elevada.">
-                </div>
-                <div class="guia-peca-text">
-                    <h3>La mecanització dels petits desplaçaments</h3>
-                    <p>Les característiques d'aquest dispositiu suggereixen que els habitants del segle XXI haurien desenvolupat sistemes de desplaçament individual destinats a reduir al mínim l'esforç físic, fins i tot en trajectes quotidians de curta distància. Resulta especialment interessant determinar quina importància tenia per a aquesta societat la possibilitat de recórrer aquestes distàncies sense necessitat de caminar.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-006" aria-label="Consulta la fitxa: La mecanització dels petits desplaçaments">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- PEÇA 4: Text esquerra / Imatge dreta -->
-            <article class="guia-peca guia-peca-invertida">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/Rusted Exercise Bike Museum Exhibit.webp" alt="Estructura metàl·lica deteriorada amb seient, pedals i pantalla.">
-                </div>
-                <div class="guia-peca-text">
-                    <h3>L'esforç sense desplaçament</h3>
-                    <p>Si el dispositiu anterior sembla haver estat concebut per reduir al mínim l'esforç físic durant els desplaçaments, aquesta peça presenta una particularitat ben diferent: requeria moviments repetitius de les extremitats inferiors, però la seva estructura impedia qualsevol desplaçament. La presència de components electrònics podria aportar algunes pistes sobre la finalitat d'aquesta activitat física.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-001" aria-label="Consulta la fitxa: L&#x27;esforç sense desplaçament">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- BLOC DE COMENTARIS 1 -->
-            <section class="guia-reflexio">
-                <h3>Una complexa gestió de l'energia</h3>
-                <p>L'estudi dels dispositius recuperats posa de manifest una relació de difícil interpretació entre les diferents formes de gestió de l'energia d'aquesta societat. Els seus habitants haurien desenvolupat mecanismes capaços de transformar l'energia elèctrica en moviment per evitar l'esforç físic i, alhora, mecanismes destinats a transformar aquest mateix esforç físic en energia elèctrica, sense produir cap desplaçament.</p>
-                <p>La recuperació de dispositius aparentment destinats a proporcionar reserves energètiques suplementàries a l'organisme afegeix complexitat a aquesta interpretació.</p>
-                <p>Es desconeix per què aquesta societat destinava recursos tecnològics tant a reduir l'esforç físic dels seus habitants com a generar situacions en què aquest esforç fos necessari.</p>
-            </section>
-
-            <!-- PEÇA 5: Imatge esquerra / Text dreta -->
-            <article class="guia-peca">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/Weathered Five-Toe Shoes on Display.webp" alt="Parell de peces de calçat deteriorades amb compartiments independents per als dits dels peus.">
-                </div>
-                <div class="guia-peca-text">
-                    <h3>Una particularitat anatòmica</h3>
-                    <p>Entre les diferents tipologies de calçat recuperades, destaquen alguns exemplars que presenten compartiments independents per a cadascun dels dits del peu. L'existència d'aquest tipus de calçat planteja interrogants sobre les possibles diferències anatòmiques entre els individus del segle XXI i obre noves línies d'investigació sobre l'evolució de l'espècie humana durant aquest període.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-007" aria-label="Consulta la fitxa: Una particularitat anatòmica">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- PEÇA 6: Text esquerra / Imatge dreta -->
-            <article class="guia-peca guia-peca-invertida">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/Corroded Pull-Tab in Glass Display.webp" alt="Peça metàl·lica allargada i deteriorada amb dues obertures de dimensions diferents.">
-                </div>
-                <div class="guia-peca-text">
-                    <h3>Una peça d'ús generalitzat</h3>
-                    <p>Malgrat la seva aparent simplicitat, aquesta peça constitueix una troballa d'especial interès arqueològic. L'extraordinària quantitat d'exemplars recuperats i la seva presència en jaciments molt diversos suggereixen que hauria tingut un paper rellevant en la vida quotidiana dels habitants del segle XXI. La seva uniformitat morfològica podria ser una de les claus per interpretar-ne la funció.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-003" aria-label="Consulta la fitxa: Una peça d&#x27;ús generalitzat">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- BLOC DE COMENTARIS 2 -->
-            <section class="guia-reflexio">
-                <h3>Els indicadors del benestar</h3>
-                <p>La diversitat i la complexitat tècnica dels objectes recuperats suggereixen que aquesta societat havia assolit un grau considerable de desenvolupament material. Tanmateix, resulta difícil determinar fins a quin punt aquest desenvolupament es traduïa en una millora de les condicions de vida dels seus habitants.</p>
-                <p>L'existència d'un possible sistema monetari i de dispositius destinats a reduir l'esforç físic planteja diversos interrogants sobre la distribució dels recursos i els privilegis entre la població.</p>
-                <p>La capacitat d'acumular patrimoni i de disposar de recursos tecnològics no permet, per si sola, determinar el grau de benestar dels individus. Es desconeix fins a quin punt aspectes tan elementals de l'existència humana com el descans, el temps lliure o la possibilitat de relacionar-se amb altres individus eren accessibles al conjunt de la població.</p>
-            </section>
-
-            <!-- PEÇA 7: Imatge esquerra / Text dreta -->
-            <article class="guia-peca">
-                <div class="guia-peca-imatge">
-                    <img loading="lazy" src="img/peces/Corroded Chair in a Museum Display.webp" alt="Seient individual de fusta i metall amb un deteriorament avançat.">
-                </div>
-                <div class="guia-peca-text">
-                    <h3>El descans en solitud</h3>
-                    <p>Entre els elements de mobiliari recuperats en espais urbans de caràcter comunitari, destaca la coexistència de seients individuals i d'estructures destinades a acollir diverses persones. Aquesta diferenciació planteja interrogants sobre les formes de socialització dels habitants del segle XXI i sobre els criteris que determinaven la possibilitat de compartir un mateix espai de descans.</p>
-                    <button type="button" class="guia-enllac-fitxa" data-peca="INV-005" aria-label="Consulta la fitxa: El descans en solitud">Consulta la fitxa <span aria-hidden="true">&rarr;</span></button>
-                </div>
-            </article>
-
-            <!-- TANCAMENT DEL RECORREGUT -->
-            <section class="guia-reflexio">
-                <h3>Els objectes que ens defineixen</h3>
-                <p>Els objectes que una societat fabrica ens parlen tant de les seves necessitats com de les seves prioritats. Les solucions que desenvolupa per reduir l'esforç físic, augmentar el benestar o facilitar la vida quotidiana poden revelar també les dificultats que ella mateixa ha generat.</p>
-                <p>Més enllà de la seva funció original, aquests fragments ens conviden a plantejar-nos una qüestió: fins a quin punt els objectes que ens envolten reflecteixen la societat que aspirem a ser?</p>
-            </section>
+            </div>
         </main>
     </div>
-
-    <!-- =========================================================
-         MODAL DE PRESENTACIÓ
-         ========================================================= -->
-    <dialog id="modal-presentacio" class="modal-presentacio" aria-labelledby="titol-presentacio">
-        <button type="button" class="modal-tancar" data-tancar-presentacio aria-label="Tanca la presentació">&times;</button>
-        <div class="presentacio-text">
-            <h2 id="titol-presentacio">Benvinguts a l'exposició</h2>
-            <p>Aquesta exposició reuneix una selecció d'objectes del segle XXI recuperats en diversos jaciments arqueològics. El seu estudi ens permet aproximar-nos als hàbits, les creences i les formes de vida d'una societat de la qual ens separen mil anys.</p>
-            <p>Podeu explorar lliurement les peces exposades o seguir una visita guiada que estableix relacions entre les diferents troballes i les seves possibles interpretacions.</p>
-            <button type="button" class="presentacio-explorar" data-tancar-presentacio>Explora l'exposició <span aria-hidden="true">&rarr;</span></button>
-        </div>
-    </dialog>
 
     <!-- =========================================================
          MODAL DE FITXA
          ========================================================= -->
     <dialog id="modal-fitxa" class="modal-fitxa" aria-labelledby="fitxa-titol">
-        <!-- Capçalera de la fitxa -->
-        <div class="fitxa-capcalera">
-            <h2 id="fitxa-titol">Fitxa arqueològica</h2>
-            <button type="button" id="tancar-fitxa" class="fitxa-tancar" aria-label="Tanca la fitxa">&times;</button>
+        <div class="arxiu-capcalera fitxa-capcalera">
+            <div class="arxiu-marca-fila">
+                <div class="arxiu-marca">
+                    <img src="img/logotip-iac.svg" width="56" height="48" alt="">
+                    <span><strong>IAC</strong><small>Institut d’Arqueologia<br>Contemporània</small></span>
+                </div>
+                <div class="arxiu-titol">
+                    <span class="arxiu-rubrica">Exposició / Arxiu digital</span>
+                    <p class="arxiu-nom">Fragments d'una societat desapareguda</p>
+                </div>
+                <button type="button" id="tancar-fitxa" class="fitxa-tancar" aria-label="Tanca la fitxa" autofocus>&times;</button>
+            </div>
         </div>
-
-        <!-- Contingut de la fitxa -->
-        <div class="fitxa-contingut">
-            <!-- Imatge -->
-            <div class="fitxa-imatge">
+        <section class="fitxa-contingut" aria-label="Contingut de la fitxa">
+            <figure class="fitxa-imatge">
                 <img id="fitxa-imatge" src="img/peces/P-18.webp" alt="" hidden>
-            </div>
-            <!-- Informació arqueològica -->
-            <div class="fitxa-informacio">
-                <h3>Descripció</h3>
-                <p id="fitxa-descripcio"></p>
-                <h3>Hipòtesi arqueològica</h3>
-                <p id="fitxa-hipotesi"></p>
-            </div>
-        </div>
-
-        <!-- Navegació entre fitxes -->
+                <figcaption>ARXIU FOTOGRÀFIC / IAC</figcaption>
+            </figure>
+            <section class="fitxa-informacio" aria-label="Descripció i hipòtesi" tabindex="0">
+                <h2 class="fitxa-inventari" id="fitxa-titol">Fitxa arqueològica</h2>
+                <section>
+                    <span class="fitxa-numero" aria-hidden="true">01</span>
+                    <h3>Descripció</h3>
+                    <p id="fitxa-descripcio"></p>
+                </section>
+                <section>
+                    <span class="fitxa-numero" aria-hidden="true">02</span>
+                    <h3>Hipòtesi arqueològica</h3>
+                    <p id="fitxa-hipotesi"></p>
+                </section>
+            </section>
+        </section>
         <div class="fitxa-navegacio" role="group" aria-label="Navegació entre peces">
             <button type="button" id="fitxa-anterior" disabled>&lsaquo; Peça anterior</button>
             <span id="fitxa-indicador" aria-live="polite" aria-atomic="true"></span>

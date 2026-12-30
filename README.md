@@ -12,8 +12,10 @@ El web està publicat mitjançant GitHub Pages i és accessible sense necessitat
 
 L'exposició ofereix dues modalitats de visita:
 
-- **Vista lliure:** exploració d'un mosaic de fotografies amb controls de zoom i desplaçament, i accés a les fitxes arqueològiques.
-- **Vista guiada:** recorregut narratiu que combina la presentació de les peces amb textos de reflexió sobre la societat del segle XXI.
+- **Vista lliure:** exploració d'un collage de 25 fotografies, amb zoom, desplaçament, reordenació en vista completa i accés a set fitxes arqueològiques. La composició s'adapta a les pantalles estretes en orientació vertical.
+- **Vista guiada:** recorregut narratiu de deu escenes que combina la presentació de les peces amb textos de reflexió sobre la societat del segle XXI. Les animacions responen al desplaçament vertical de la pàgina; en pantalles petites o quan es prefereix reduir el moviment, es mostra una versió estàtica.
+
+Les fitxes arqueològiques s'obren a pantalla completa i permeten navegar entre les set peces. L'opció «Sobre l'exposició» permet recuperar la presentació des de les dues modalitats.
 
 ## Execució en local
 
@@ -36,6 +38,12 @@ També es pot utilitzar qualsevol altre servidor HTTP local adequat.
 - JSON per emmagatzemar independentment les dades de les fitxes arqueològiques.
 - WebP com a format de les fotografies optimitzades per a l'ús web.
 - GitHub Pages per a la publicació del producte.
+
+## Accessibilitat i compatibilitat
+
+El web s'ha comprovat amb Firefox, Chrome i Opera. S'han incorporat textos alternatius, noms accessibles, indicadors de focus, navegació amb teclat i una alternativa estàtica a les animacions. El collage permet seleccionar les fotografies amb Tab i reordenar-les amb Majúscules + fletxes en vista completa. Amb zoom, les fletxes permeten desplaçar el collage.
+
+Les auditories automatitzades d'accessibilitat amb Lighthouse han obtingut una puntuació de 100/100 en les dues modalitats de visita, tant en escriptori com en mòbil. Aquest resultat no constitueix una certificació de conformitat amb les WCAG. El desplaçament i la reordenació del collage disposen d'alternatives amb teclat, però no d'una alternativa amb punter sense arrossegament.
 
 ## Ús de la intel·ligència artificial generativa
 
