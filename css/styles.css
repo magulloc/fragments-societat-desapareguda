@@ -1,0 +1,970 @@
+/* =========================================================
+   0. CONFIGURACIÓ GENERAL
+   ========================================================= */
+
+:root {
+    color-scheme: dark;
+
+    /* Paleta cromàtica */
+    --color-fons: #192B35;
+    --color-capcalera: #203844;
+    --color-text: #E6EFF3;
+    --color-enllac: #DFEEF4;
+    --color-hover: #9BD4E3;
+    --color-linia: #4D6674;
+    --color-inactiu: #9AACB5;
+    --color-focus: #87D9EE;
+    --color-reflexio-fons: #335365;
+    --color-reflexio-text: #F4F7F9;
+    --color-reflexio-paragraf: #DFEAF0;
+    --color-modal-fons: #25414F;
+    --color-modal-vora: #698896;
+    --color-boto-principal-fons: #C1E4EF;
+    --color-boto-principal-hover: #D9F0F6;
+    --color-boto-principal-text: #16313D;
+    --color-control-fons: #294552;
+    --color-control-hover: #395C6B;
+    --color-control-text: #E6EFF3;
+    --color-control-vora: #658A9B;
+    --color-badge-fons: rgba(23, 43, 53, 0.94);
+    --color-badge-vora: #D4E6ED;
+    --color-badge-text: #F1F7F9;
+    --color-backdrop: rgba(4, 11, 14, 0.7);
+
+    /* Tipografia */
+    --font-general: Arial, sans-serif;
+    --font-editorial: Georgia, serif;
+
+    /* Dimensions compartides */
+    --marge-lateral-pagina: 2.5rem;
+}
+
+/* =========================================================
+   1. ESTILS GENERALS
+   ========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: var(--font-general);
+    line-height: 1.5;
+    background-color: var(--color-fons);
+    color: var(--color-text);
+}
+
+/* =========================================================
+   2. CONTENIDOR COMPARTIT
+   ========================================================= */
+
+.contenidor-pagina {
+    width: 100%;
+    margin: 0;
+}
+
+/* =========================================================
+   3. CAPÇALERA I NAVEGACIÓ
+   ========================================================= */
+
+/* Capçalera */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background-color: var(--color-capcalera);
+    padding: 0 var(--marge-lateral-pagina);
+}
+
+header h1 {
+    margin: 0;
+    padding: 1rem 0;
+    font-size: 2rem;
+    line-height: 1.2;
+    font-weight: bold;
+    border-bottom: 1px solid var(--color-linia);
+}
+
+/* Contenidor de navegació */
+header nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0;
+    border-bottom: 1px solid var(--color-linia);
+}
+
+/* Menú de les modalitats de visita */
+.menu-vistes {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 1.5rem;
+}
+
+nav a {
+    color: var(--color-enllac);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.menu-vistes a {
+    display: block;
+    padding: 0.8rem 0;
+    border-bottom: 3px solid transparent;
+}
+
+.menu-vistes a[aria-current="page"] {
+    font-weight: bold;
+    border-bottom-color: var(--color-enllac);
+}
+
+/* Botó Sobre l'exposició */
+.boto-sobre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 0;
+    border: none;
+    background: none;
+    color: var(--color-enllac);
+    font: inherit;
+    cursor: pointer;
+}
+
+.boto-sobre:disabled {
+    color: var(--color-inactiu);
+    cursor: default;
+}
+
+/* Pictograma d'informació */
+.icona-info {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 2px solid currentColor;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* =========================================================
+   4. VISTA LLIURE (INDEX.HTML) - MOSAIC 25 IMATGES
+   ========================================================= */
+
+body[data-vista="lliure"] .contenidor-pagina {
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Zona del collage i franja inferior separada. */
+.vista-lliure {
+    flex: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 2rem;
+    position: relative;
+    min-height: 0;
+    overflow: hidden;
+    padding-top: 1.25rem; /* Separació entre la capçalera i el mosaic. */
+}
+
+.collage-visor {
+    position: relative;
+    grid-column: 1 / -1;
+    grid-row: 1;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    overflow: clip;
+    user-select: none;
+    touch-action: none;
+}
+
+.collage-visor:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: -3px;
+}
+
+/* 15 columnes x 9 files. Cada cel·la té relació 4:3 aproximada.
+   7 imatges grans ocupen 3 x 3 cel·les i 18 petites ocupen 2 x 2.
+   Així les imatges grans tenen 1,5 cops l'amplada de les petites.
+   La retícula queda completament ocupada, sense forats interiors. */
+.collage-llenc {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 1600px;
+    height: 720px;
+    transform-origin: center center;
+    display: grid;
+    grid-template-columns: repeat(15, minmax(0, 1fr));
+    grid-template-rows: repeat(9, minmax(0, 1fr));
+    gap: 3px;
+    padding: 4px;
+    background: transparent;
+}
+
+.collage-objecte {
+    position: relative;
+    display: block;
+    min-width: 0;
+    min-height: 0;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+    background: transparent;
+    color: var(--color-text);
+    font: inherit;
+}
+
+/* Les fotografies es mostren completes, sense retallar-les. */
+.collage-objecte img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+/* Mida i interactivitat són propietats independents. */
+.mosaic-interactiu {
+    border: 0;
+    cursor: pointer;
+    transition: box-shadow 0.2s ease;
+}
+
+/* Contorn de les peces interactives en passar-hi el cursor */
+.mosaic-interactiu:hover {
+    z-index: 2;
+    box-shadow: 0 0 0 3px var(--color-hover);
+}
+
+.mosaic-interactiu:focus-visible {
+    outline: 4px solid var(--color-focus);
+    outline-offset: -4px;
+}
+
+/* Contorn de focus bicolor per mantenir la visibilitat sobre fotografies. */
+.mosaic-interactiu:focus-visible::after,
+.collage-visor:focus-visible::after {
+    content: "";
+    position: absolute;
+    inset: 4px;
+    border: 2px solid var(--color-fons);
+    pointer-events: none;
+    z-index: 3;
+}
+
+.collage-visor:focus-visible::after {
+    inset: 3px;
+}
+
+.objecte-info {
+    position: absolute;
+    z-index: 1;
+    top: 0.6rem;
+    right: 0.6rem;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    border: 2px solid var(--color-badge-vora);
+    border-radius: 50%;
+    background-color: var(--color-badge-fons);
+    color: var(--color-badge-text);
+    font-weight: bold;
+    line-height: 1;
+}
+
+/* Posicions individuals: classes corresponents a index.html. */
+.mosaic-petit-01 { grid-area: 1 / 1 / span 2 / span 2; }
+.mosaic-petit-02 { grid-area: 1 / 3 / span 2 / span 2; }
+.mosaic-petit-03 { grid-area: 1 / 5 / span 2 / span 2; }
+.mosaic-gran-01 { grid-area: 1 / 7 / span 3 / span 3; }
+.mosaic-petit-04 { grid-area: 1 / 10 / span 2 / span 2; }
+.mosaic-petit-05 { grid-area: 1 / 12 / span 2 / span 2; }
+.mosaic-petit-06 { grid-area: 1 / 14 / span 2 / span 2; }
+.mosaic-gran-02 { grid-area: 3 / 1 / span 3 / span 3; }
+.mosaic-gran-03 { grid-area: 3 / 4 / span 3 / span 3; }
+.mosaic-petit-07 { grid-area: 3 / 10 / span 2 / span 2; }
+.mosaic-petit-08 { grid-area: 3 / 12 / span 2 / span 2; }
+.mosaic-petit-09 { grid-area: 3 / 14 / span 2 / span 2; }
+.mosaic-gran-04 { grid-area: 4 / 7 / span 3 / span 3; }
+.mosaic-gran-05 { grid-area: 5 / 10 / span 3 / span 3; }
+.mosaic-gran-06 { grid-area: 5 / 13 / span 3 / span 3; }
+.mosaic-petit-10 { grid-area: 6 / 1 / span 2 / span 2; }
+.mosaic-petit-11 { grid-area: 6 / 3 / span 2 / span 2; }
+.mosaic-petit-12 { grid-area: 6 / 5 / span 2 / span 2; }
+.mosaic-gran-07 { grid-area: 7 / 7 / span 3 / span 3; }
+.mosaic-petit-13 { grid-area: 8 / 1 / span 2 / span 2; }
+.mosaic-petit-14 { grid-area: 8 / 3 / span 2 / span 2; }
+.mosaic-petit-15 { grid-area: 8 / 5 / span 2 / span 2; }
+.mosaic-petit-16 { grid-area: 8 / 10 / span 2 / span 2; }
+.mosaic-petit-17 { grid-area: 8 / 12 / span 2 / span 2; }
+.mosaic-petit-18 { grid-area: 8 / 14 / span 2 / span 2; }
+
+/* Franja inferior fora del visor. */
+.instruccions-exploracio {
+    grid-column: 1;
+    grid-row: 2;
+    max-width: 75rem;
+    padding: 1rem 0 1rem var(--marge-lateral-pagina);
+}
+
+.instruccions-exploracio p {
+    margin: 0;
+}
+
+.controls-exploracio {
+    grid-column: 2;
+    grid-row: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem 1.5rem;
+    padding: 1rem var(--marge-lateral-pagina) 1rem 0;
+}
+
+.controls-desplacament,
+.controls-zoom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+}
+
+/* Controls amb una presència visual coherent amb el menú superior. */
+.controls-exploracio button {
+    min-height: 2.75rem;
+    padding: 0.55rem 1rem;
+    border: 1px solid var(--color-control-vora);
+    border-radius: 0.25rem;
+    background-color: var(--color-control-fons);
+    color: var(--color-control-text);
+    font: inherit;
+    font-weight: 500;
+    line-height: 1.2;
+    cursor: pointer;
+}
+
+/* Botons direccionals i de zoom amb la mateixa mida mínima. */
+.controls-desplacament button,
+#zoom-menys,
+#zoom-mes {
+    min-width: 2.75rem;
+    padding: 0;
+    font-size: 1.4rem;
+    font-weight: 600;
+}
+
+/* Correcció de l'alineació vertical de les fletxes horitzontals. */
+.controls-desplacament button[data-desplacament="ArrowLeft"],
+.controls-desplacament button[data-desplacament="ArrowRight"] {
+    padding-bottom: 0.5rem;
+}
+
+.controls-exploracio button:hover:not(:disabled) {
+    background-color: var(--color-control-hover);
+}
+
+.controls-exploracio button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+}
+
+.controls-exploracio button:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+.collage-visor.pot-arrossegar {
+    cursor: grab;
+}
+
+.collage-visor.arrossegant,
+.collage-visor.arrossegant .collage-objecte {
+    cursor: grabbing;
+}
+
+/* =========================================================
+   5. VISTA GUIADA (VISTA-GUIADA.HTML)
+   ========================================================= */
+
+/* Contenidor principal */
+body[data-vista="guiada"] main {
+    width: 90%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Espaiats generals de la visita guiada */
+.vista-guiada {
+    padding: 2.5rem 0 3rem;
+}
+
+/* Introducció */
+.guia-introduccio {
+    padding-bottom: 2rem;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid var(--color-linia);
+}
+
+.guia-introduccio h2 {
+    margin: 0 0 1rem;
+    font-family: var(--font-editorial);
+    font-size: 2.5rem;
+}
+
+/* Format compartit dels paràgrafs d’introducció i reflexió */
+.guia-introduccio p,
+.guia-reflexio p {
+    margin: 0 0 1rem;
+    text-align: justify;
+    hyphens: auto;
+}
+
+/* Eliminem el marge inferior de l'últim paràgraf */
+.guia-introduccio p:last-child,
+.guia-reflexio p:last-child {
+    margin-bottom: 0;
+}
+
+/* Blocs de presentació de peces */
+.guia-peca {
+    display: grid;
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: center;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+}
+
+/* Fotografies de les peces de la visita guiada */
+.guia-peca-imatge img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: contain;
+}
+
+/* Textos */
+.guia-peca-text h3 {
+    margin: 0 0 1rem;
+    font-family: var(--font-editorial);
+    font-size: 2rem;
+}
+
+.guia-peca-text p {
+    margin: 0 0 1.5rem;
+}
+
+/* Accés a la fitxa individual */
+.guia-enllac-fitxa {
+    padding: 0;
+    border: none;
+    background: none;
+
+    color: var(--color-enllac);
+    font: inherit;
+
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+
+    cursor: pointer;
+}
+
+/* Blocs de reflexió */
+.guia-reflexio {
+    padding: 3rem;
+    margin-bottom: 3.5rem;
+    background-color: var(--color-reflexio-fons);
+    color: var(--color-reflexio-text);
+    text-align: left;
+}
+
+.guia-reflexio h3 {
+    margin: 0 0 1.25rem;
+    font-family: var(--font-editorial);
+    font-size: clamp(2rem, 3.4vw, 3rem);
+    font-weight: normal;
+    line-height: 1.2;
+}
+
+/* Color específic dels paràgrafs de reflexió */
+.guia-reflexio p {
+    color: var(--color-reflexio-paragraf);
+}
+
+/* Peces amb composició invertida */
+.guia-peca-invertida {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+}
+
+.guia-peca-invertida .guia-peca-imatge {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.guia-peca-invertida .guia-peca-text {
+    grid-column: 1;
+    grid-row: 1;
+}
+
+/* Aparició progressiva de les fotografies i els textos en fer scroll. */
+.vista-guiada.animacions-scroll-actives .guia-peca-imatge,
+.vista-guiada.animacions-scroll-actives .guia-peca-text {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.vista-guiada.animacions-scroll-actives .guia-element-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Mostrem immediatament la peça si algun dels seus elements rep el focus. */
+.vista-guiada.animacions-scroll-actives .guia-peca:focus-within .guia-peca-imatge,
+.vista-guiada.animacions-scroll-actives .guia-peca:focus-within .guia-peca-text {
+    opacity: 1;
+    transform: none;
+    transition: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .vista-guiada.animacions-scroll-actives .guia-peca-imatge,
+    .vista-guiada.animacions-scroll-actives .guia-peca-text {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}
+
+/* =========================================================
+   6. FINESTRA MODAL DE PRESENTACIÓ
+   ========================================================= */
+
+/* Contenidor principal de la finestra */
+.modal-presentacio {
+    width: 90%;
+    max-width: 580px;
+    max-height: 90vh;
+    padding: 2.5rem;
+    border: 2px solid var(--color-modal-vora);
+    border-radius: 1.25rem;
+    background-color: var(--color-modal-fons);
+    position: fixed;
+    overflow-y: auto;
+    color: var(--color-text);
+}
+
+/* Contingut textual */
+.presentacio-text h2 {
+    margin-top: 0;
+    font-family: var(--font-editorial);
+    font-size: 2.25rem;
+}
+
+.presentacio-text p {
+    margin-bottom: 1rem;
+}
+
+/* Botó de tancament */
+.modal-tancar {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    border: none;
+    background: none;
+    font-size: 2.5rem;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+/* Botó principal: Explora l'exposició */
+.presentacio-explorar {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    margin-top: 1rem;
+    border: none;
+    background-color: var(--color-boto-principal-fons);
+    color: var(--color-boto-principal-text);
+    font-family: var(--font-editorial);
+    font-size: 1.4rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.presentacio-explorar:hover {
+    background-color: var(--color-boto-principal-hover);
+}
+
+/* =========================================================
+   7. FINESTRA MODAL DE FITXA INDIVIDUAL
+   ========================================================= */
+
+.modal-fitxa {
+    --columnes-fitxa: minmax(0, 1.2fr) minmax(0, 1fr);
+    --separacio-columnes-fitxa: 2rem;
+
+    width: min(1100px, calc(100vw - 2rem));
+    height: min(720px, calc(100dvh - 2rem));
+    max-width: none;
+    max-height: none;
+
+    padding: 1.5rem 2rem;
+    border: 2px solid var(--color-modal-vora);
+    border-radius: 1rem;
+    background-color: var(--color-modal-fons);
+    overflow: hidden;
+    color: var(--color-text);
+}
+
+/* Estructura vertical de la finestra */
+.modal-fitxa[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    gap: 1.5rem;
+}
+
+/* Capçalera de la fitxa */
+
+/* Mateixes proporcions que les columnes d'imatge i text.
+   Així el codi d'inventari queda centrat sobre la fotografia. */
+.fitxa-capcalera {
+    display: grid;
+    grid-template-columns: var(--columnes-fitxa);
+    align-items: start;
+    gap: var(--separacio-columnes-fitxa);
+}
+
+.fitxa-capcalera h2 {
+    margin: 0;
+    font-family: var(--font-editorial);
+    font-size: 2rem;
+    justify-self: center;
+    text-align: center;
+    transform: translateY(3.5rem); /* Aproxima el codi a la imatge. */
+}
+
+.fitxa-tancar {
+    justify-self: end;
+    border: none;
+    background: none;
+    font-size: 2.5rem;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--color-text);
+}
+
+/* Contingut principal */
+.fitxa-contingut {
+    display: grid;
+    grid-template-columns: var(--columnes-fitxa);
+    gap: var(--separacio-columnes-fitxa);
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Columna de la imatge */
+.fitxa-imatge {
+    display: grid;
+    place-items: center;
+    min-height: 0;
+    overflow: hidden;
+}
+
+.fitxa-imatge img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+/* No mostrem cap imatge mentre el JSON s'està carregant. */
+.fitxa-imatge img[hidden] {
+    display: none;
+}
+
+/* Columna d'informació */
+.fitxa-informacio {
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 0.5rem;
+}
+
+.fitxa-informacio h3 {
+    margin: 1.5rem 0 0.5rem;
+    font-family: var(--font-editorial);
+}
+
+.fitxa-informacio p {
+    margin: 0 0 1rem;
+}
+
+/* Navegació entre peces */
+.fitxa-navegacio {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 1rem;
+
+    padding-top: 1rem;
+    border-top: 1px solid var(--color-linia);
+}
+
+.fitxa-navegacio button {
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--color-enllac);
+    font: inherit;
+    cursor: pointer;
+}
+
+#fitxa-anterior {
+    justify-self: start;
+}
+
+#fitxa-indicador {
+    justify-self: center;
+}
+
+#fitxa-seguent {
+    justify-self: end;
+}
+
+.fitxa-navegacio button:disabled {
+    color: var(--color-inactiu);
+    cursor: default;
+}
+
+/* Reserva l'espai de la barra de desplaçament vertical */
+html:has(body[data-vista="guiada"]) {
+    scrollbar-gutter: stable;
+}
+
+/* Bloqueja el desplaçament de la visita guiada
+   mentre hi ha una finestra modal oberta. */
+html:has(body[data-vista="guiada"] #modal-fitxa[open]),
+html:has(body[data-vista="guiada"] #modal-presentacio[open]) {
+    overflow: hidden;
+}
+
+/* =========================================================
+   8. ESTATS COMPARTITS
+   ========================================================= */
+
+/* Indicadors de focus compartits */
+nav a:focus-visible,
+.boto-sobre:focus-visible,
+.guia-enllac-fitxa:focus-visible,
+.modal-tancar:focus-visible,
+.presentacio-explorar:focus-visible,
+.fitxa-tancar:focus-visible,
+.fitxa-navegacio button:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 4px;
+}
+
+/* Estat hover dels enllaços i controls textuals */
+nav a:hover,
+.boto-sobre:hover:not(:disabled),
+.guia-enllac-fitxa:hover,
+.modal-tancar:hover,
+.fitxa-tancar:hover,
+.fitxa-navegacio button:hover:not(:disabled) {
+    color: var(--color-hover);
+}
+
+/* Atenuació del contingut posterior a les modals */
+.modal-presentacio::backdrop,
+.modal-fitxa::backdrop {
+    background-color: var(--color-backdrop);
+}
+
+/* =========================================================
+   9. MEDIA QUERIES
+   ========================================================= */
+
+@media (max-width: 1100px) {
+
+    /* Franja inferior de la vista lliure en pantalla estreta. */
+    .vista-lliure {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: minmax(0, 1fr) auto auto;
+        column-gap: 0;
+    }
+
+    .instruccions-exploracio {
+        grid-column: 1;
+        grid-row: 2;
+        max-width: none;
+        padding: 0.75rem 1rem 0;
+        font-size: 0.85rem;
+    }
+
+    .controls-exploracio {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: stretch;
+        padding: 0.5rem 1rem 1rem;
+    }
+
+}
+
+@media (max-width: 700px) {
+
+    /* Capçalera més compacta en pantalles estretes. */
+    header {
+        --marge-lateral-pagina: 1rem;
+    }
+
+    header h1 {
+        font-size: 1.5rem;
+        padding: 0.75rem 0;
+    }
+
+    header nav {
+        flex-wrap: wrap;
+        column-gap: 1rem;
+        row-gap: 0;
+    }
+
+    .menu-vistes {
+        gap: 1rem;
+    }
+
+    .menu-vistes a,
+    .boto-sobre {
+        padding: 0.6rem 0;
+    }
+
+    /* Els controls es mantenen agrupats i centrats. */
+    .controls-exploracio {
+        justify-content: center;
+    }
+
+
+    /* Adaptació de la modal de presentació */
+    .modal-presentacio {
+        padding: 2.5rem 1.25rem 1.25rem;
+    }
+
+    .presentacio-text h2 {
+        font-size: 1.75rem;
+    }
+
+    /* Adaptació de la fitxa individual */
+    .modal-fitxa {
+        padding: 1rem;
+    }
+
+    .modal-fitxa[open] {
+        gap: 1rem;
+    }
+
+    /* En pantalles estretes, la imatge ocupa tota l'amplada. */
+    .fitxa-capcalera {
+        display: flex;
+        justify-content: center;
+        position: relative;
+        min-height: 2.5rem;
+    }
+
+    .fitxa-capcalera h2 {
+        font-size: 1.5rem;
+        transform: translateY(0.5rem);
+    }
+
+    .fitxa-tancar {
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+
+    .fitxa-contingut {
+        grid-template-columns: 1fr;
+        grid-template-rows: minmax(100px, 35%) minmax(0, 1fr);
+        gap: 1rem;
+    }
+
+    .fitxa-navegacio {
+        gap: 0.5rem;
+        font-size: 0.85rem;
+    }
+
+    /* Vista guiada */
+    .vista-guiada {
+        padding: 2rem 0 3rem;
+    }
+
+    .guia-introduccio {
+        padding-bottom: 2rem;
+        margin-bottom: 2rem;
+    }
+
+    .guia-peca {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .guia-introduccio h2 {
+        font-size: 2rem;
+    }
+
+    /* Blocs de reflexió */
+    .guia-reflexio {
+        padding: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    /* Peces amb composició invertida */
+    .guia-peca-invertida {
+        grid-template-columns: 1fr;
+    }
+
+    .guia-peca-invertida .guia-peca-imatge {
+        grid-column: 1;
+        grid-row: 1;
+    }
+
+    .guia-peca-invertida .guia-peca-text {
+        grid-column: 1;
+        grid-row: 2;
+    }
+}
+
+/* En pantalles petites o baixes, permetem el desplaçament vertical
+   de la pàgina per conservar una superfície útil del collage. */
+@media (max-width: 700px), (max-width: 1100px) and (max-height: 500px) {
+    body[data-vista="lliure"] .contenidor-pagina {
+        height: auto;
+        min-height: 100dvh;
+    }
+
+    body[data-vista="lliure"] header {
+        position: static;
+    }
+
+    .vista-lliure {
+        grid-template-rows: minmax(12rem, 1fr) auto auto;
+        min-height: auto;
+    }
+}
