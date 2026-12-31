@@ -298,26 +298,6 @@ body {
     z-index: 1;
 }
 
-.benvinguda-any {
-    position: absolute;
-    right: -0.04em;
-    bottom: -0.18em;
-    color: #21434B;
-    opacity: 0.5;
-    font: 800 38vw/0.9 var(--font-general);
-    letter-spacing: -0.11em;
-    pointer-events: none;
-    user-select: none;
-    z-index: -1;
-}
-
-.entrada-etiqueta {
-    margin: 0 0 18px;
-    color: var(--color-hover);
-    font: 600 12px/1.5 var(--font-tecnica);
-    letter-spacing: 0.13em;
-}
-
 .intro-titol {
     margin: 0 0 24px;
     color: var(--color-text);
@@ -360,24 +340,6 @@ body {
     outline: 2px solid var(--color-focus);
     outline-offset: 4px;
 }
-
-.entrada-pista {
-    display: block;
-    margin-top: 12px;
-    font: 11px/1.4 var(--font-tecnica);
-    color: #A6BBC1;
-}
-
-.entrada-marge {
-    position: absolute;
-    right: 4vw;
-    bottom: 2.5vh;
-    color: #B7CBD0;
-    font: 11px/1.3 var(--font-tecnica);
-    letter-spacing: 0.09em;
-}
-
-.entrada-marge span { color: var(--color-hover); }
 
 /* Activem l'escena fixa només quan les dimensions i les preferències
    de moviment permeten mostrar-la sense retallar els continguts. */
@@ -681,7 +643,7 @@ body {
     cursor: grabbing;
 }
 
-/* Reordenació: mateixa retícula, amb una còpia visual temporal de la peça. */
+/* Text d’ajuda disponible per als lectors de pantalla. */
 .sr-only {
     position: absolute;
     width: 1px;
@@ -691,45 +653,6 @@ body {
     clip-path: inset(50%);
     white-space: nowrap;
     border: 0;
-}
-
-.collage-visor.vista-completa .collage-objecte {
-    cursor: grab;
-}
-
-.collage-visor.ordenant-peca,
-.collage-visor.ordenant-peca .collage-objecte {
-    cursor: grabbing;
-}
-
-.collage-visor.ordenant-peca .peca-en-moviment {
-    opacity: 0.13;
-}
-
-.ordre-fantasma {
-    position: fixed;
-    z-index: 30;
-    pointer-events: none;
-    margin: 0;
-    padding: 4px;
-    overflow: hidden;
-    border: 1px solid #45636d;
-    background: #102730;
-    opacity: 0.97;
-    box-shadow: 0 12px 28px #000b;
-}
-
-.ordre-fantasma.amb-fitxa {
-    border: 2px solid var(--color-hover);
-    box-shadow: 0 12px 28px #000b, 0 0 10px #76d6df80;
-}
-
-.ordre-fantasma img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-    pointer-events: none;
 }
 
 /* =========================================================
@@ -786,7 +709,7 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     visibility: hidden;
 }
 
-/* Motor de scrollytelling i composicions validades. */
+/* Composicions estàtiques: base del recorregut i alternativa a les animacions. */
 
 .vista-guiada .scene {
     scroll-margin-top: var(--header);
@@ -814,17 +737,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
 }
 .vista-guiada .right .atmosphere {
     background: radial-gradient(ellipse at 72% 45%,#173b45,transparent 65%);
-}
-.vista-guiada .scene-label {
-    position: absolute;
-    top: 24px;
-    left: 7vw;
-    right: 7vw;
-    display: flex;
-    justify-content: space-between;
-    color: var(--muted);
-    font: 12px ui-monospace,monospace;
-    letter-spacing: .13em;
 }
 .vista-guiada .artifact {
     margin: 0;
@@ -880,15 +792,18 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     color: var(--ink);
     margin-bottom: 0;
 }
-@media (max-width:899px) {
-    .vista-guiada .stage,.vista-guiada .reflection .stage,.vista-guiada .reflection-inner {
+@media (max-width: 899px) {
+    .vista-guiada .stage,
+    .vista-guiada .reflection .stage,
+    .vista-guiada .reflection-inner {
         grid-template-columns: 1fr;
         gap: 25px;
     }
     .vista-guiada .stage {
         padding: 65px 7vw 48px;
     }
-    .vista-guiada .right .artifact,.vista-guiada .right .story {
+    .vista-guiada .right .artifact,
+    .vista-guiada .right .story {
         grid-column: auto;
         grid-row: auto;
     }
@@ -897,12 +812,14 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         padding-left: 0;
     }
 }
-@media (max-height:649px) and (min-width:900px) {
+@media (max-height: 649px) and (min-width: 900px) {
     .vista-guiada .stage {
         padding-block: 62px 35px;
     }
 }
-/* Composicions i transicions del recorregut guiat. */
+/* Composicions i transicions del recorregut guiat.
+   Els llindars de la consulta de mitjans animada coincideixen amb
+   CONDICIONS_ANIMACIO de vista-guiada.js. */
 .vista-guiada .sequence {
     scroll-margin-top: var(--header);
 }
@@ -913,6 +830,8 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     display: none;
 }
 @media (min-width: 1050px) and (min-height: 720px) and (prefers-reduced-motion: no-preference) {
+    /* La longitud del recorregut es calcula al JS; el visor queda fix
+       sota la capçalera mentre avancem per les escenes. */
     .vista-guiada.guia-animada .sequence {
         height: calc(var(--travel,1400px) + 100vh - var(--header));
     }
@@ -924,6 +843,8 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         overflow: hidden;
         background: #081820;
     }
+    /* Les escenes comparteixen el mateix espai. El motor regula
+       la visibilitat, l'opacitat i l'ordre de superposició. */
     .vista-guiada.guia-animada .scene {
         position: absolute;
         inset: 0;
@@ -946,14 +867,8 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     .vista-guiada.guia-animada .atmosphere {
         opacity: .65;
     }
-    .vista-guiada.guia-animada .scene-label {
-        z-index: 5;
-        top: 24px;
-        left: 5vw;
-        right: 5vw;
-        color: #d0e6ea;
-        text-shadow: 0 1px 5px #000;
-    }
+    /* Variables CSS del motor: centre (ax, ay), dimensions (aw, ah)
+       i escala interna de la fotografia (zoom). */
     .vista-guiada.guia-animada .artifact {
         position: absolute;
         overflow: hidden;
@@ -965,7 +880,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         opacity: var(--image-alpha,1);
         transform: translate(-50%,-50%);
         z-index: 1;
-        box-shadow: 0 15px 70px #0005;
     }
     .vista-guiada.guia-animada .artifact img {
         width: 100%;
@@ -977,6 +891,8 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         transform-origin: var(--origin,50% 50%);
         max-width: none;
     }
+    /* La posició del text segueix la composició; la seva opacitat
+       i la dels paràgrafs depenen del progrés temporal del text. */
     .vista-guiada.guia-animada .story {
         position: absolute;
         z-index: 3;
@@ -999,7 +915,7 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         margin: 0 0 15px;
         color: #c5d9de;
     }
-    .vista-guiada.guia-animada .part-1,.vista-guiada.guia-animada .part-2 {
+    .vista-guiada.guia-animada .part-1 {
         opacity: var(--p1,0);
         transform: translateY(calc(18px * (1 - var(--p1,0))));
     }
@@ -1028,7 +944,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         transform: translate(-50%,-50%);
         overflow: hidden;
         opacity: var(--detail-alpha,1);
-        border: 1px solid #6d9099;
     }
     .vista-guiada.guia-animada [data-motion=horizontal] .detail img {
         width: 100%;
@@ -1036,10 +951,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         object-fit: cover;
         transform: scale(2.4);
         transform-origin: 50% 45%;
-    }
-    .vista-guiada.guia-animada [data-motion=horizontal] .artifact {
-        box-shadow: none;
-        background: #0c1a21;
     }
     .vista-guiada.guia-animada [data-motion=horizontal] .story {
         border-left: 1px solid #729ba3;
@@ -1050,7 +961,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
         background: #050e14;
     }
     .vista-guiada.guia-animada [data-motion=wipe] .artifact {
-        box-shadow: none;
         clip-path: inset(0 var(--wipe,0%) 0 0);
     }
     .vista-guiada.guia-animada [data-motion=wipe] .artifact img {
@@ -1071,7 +981,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     }
     .vista-guiada.guia-animada [data-motion=split] .artifact {
         overflow: visible;
-        box-shadow: none;
     }
     .vista-guiada.guia-animada [data-motion=split] .artifact img {
         object-fit: contain;
@@ -1118,10 +1027,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     .vista-guiada.guia-animada [data-motion=type] .atmosphere {
         display: none;
     }
-    .vista-guiada.guia-animada [data-motion=type] .scene-label {
-        color: #244850;
-        text-shadow: none;
-    }
     .vista-guiada.guia-animada .type-motif {
         display: block;
         position: absolute;
@@ -1148,9 +1053,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     .vista-guiada.guia-animada .reflection-heading h3 {
         font-size: clamp(38px,5.3vw,82px);
         color: #102730;
-    }
-    .vista-guiada.guia-animada .reflection-heading .eyebrow {
-        color: #275761;
     }
     .vista-guiada.guia-animada .reflection-copy {
         border-color: #628791;
@@ -1267,10 +1169,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
 }
 
 /* Elements compartits del recorregut guiat. */
-.vista-guiada .guia-intro .benvinguda-any {
-    transform: translateY(var(--intro-y, 0px));
-}
-
 .vista-guiada .progress {
     position: fixed;
     z-index: 11;
@@ -1486,11 +1384,6 @@ html.presentacio-guiada-oberta .vista-guiada .progress {
     border-top: 1px solid var(--color-linia);
 }
 
-.fitxa-numero {
-    font: 600 12px/1.2 var(--font-tecnica);
-    color: var(--color-hover);
-}
-
 .fitxa-informacio h3 {
     font: 600 clamp(20px, 2vw, 28px)/1.16 var(--font-general);
     letter-spacing: -0.03em;
@@ -1682,7 +1575,7 @@ body:has(#modal-fitxa[open]) {
 }
 
 @media (max-width: 700px) {
-    /* La capçalera continua fixa a dalt, també durant l'exploració. */
+    /* Centrem els controls del collage en pantalles estretes. */
     .controls-exploracio {
         justify-content: center;
     }
@@ -1712,13 +1605,12 @@ body:has(#modal-fitxa[open]) {
     }
 
     .benvinguda { padding: var(--espai-intro) 7vw 45px; }
-    .entrada-marge { display: none; }
 }
 
 /* Retícula vertical de 9 x 15 cel·les per a pantalles estretes en retrat.
    Els noms de les classes identifiquen les posicions del mosaic original;
    les dimensions de cada posició poden variar segons l'orientació.
-   Conservem l'ordre de lectura i el mateix mecanisme de reordenació. */
+   Conservem l'ordre de lectura del mosaic original. */
 @media (max-width: 700px) and (orientation: portrait) {
     .collage-llenc {
         width: 960px;

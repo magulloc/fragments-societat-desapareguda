@@ -1,12 +1,12 @@
 import { inicialitzarEntrada } from "./entrada.js";
 import { inicialitzarCollage } from "./collage.js";
-import { inicialitzarOrdre } from "./ordre.js";
 import { inicialitzarFitxes } from "./fitxes.js";
 import { inicialitzarVistaGuiada } from "./vista-guiada.js";
 
-// Inicialització de les funcionalitats de l'exposició.
+// Punt d'entrada compartit: cada mòdul comprova si la seva vista existeix.
+// L'ordre permet que la presentació i el collage estiguin preparats abans
+// d'activar les fitxes i el motor de la visita guiada.
 inicialitzarEntrada();
 inicialitzarCollage();
-inicialitzarOrdre();
 inicialitzarFitxes();
 inicialitzarVistaGuiada();
